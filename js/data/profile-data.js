@@ -389,12 +389,6 @@ export const EDUCATION = [
     ],
   },
   {
-    title: "Full Stack Web Developer Master's Program",
-    institution: "Edureka (Completed)",
-    meta: "",
-    coursework: [],
-  },
-  {
     title: "Advanced Diploma in Computer Application",
     institution: "Sai Computer Education, India",
     meta: "2012 – 2013 · First Class",
@@ -411,6 +405,11 @@ export const CERTIFICATIONS = [
   {
     title: "Tricentis Tosca Automation Specialist",
     detail: "Model-based Test Automation Certification",
+    meta: "",
+  },
+  {
+    title: "Full Stack Web Developer Master's Program",
+    detail: "Edureka (Completed)",
     meta: "",
   },
   {
