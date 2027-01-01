@@ -59,7 +59,42 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <button class="cmd-trigger" id="command-trigger" data-testid="command-trigger" type="button" aria-label="Open Quick Jump command palette" title="Quick Jump (Ctrl+K / Cmd+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-label">Jump</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
+        <div class="appearance-wrap">
+          <button class="icon-btn" id="appearance-toggle" data-testid="appearance-toggle" type="button" aria-expanded="false" aria-controls="appearance-popover" aria-label="Customize theme and colors" title="Themes &amp; colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+
+          <div class="appearance-popover" id="appearance-popover" data-testid="appearance-popover" role="dialog" aria-label="Theme and color settings" hidden>
+            <div class="popover-group">
+              <span class="popover-label">Surface Theme</span>
+              <div class="mode-pills" role="group" aria-label="Surface theme">
+                <button type="button" class="mode-pill" data-theme-choice="light" data-testid="theme-mode-light" aria-pressed="true">Light</button>
+                <button type="button" class="mode-pill" data-theme-choice="sepia" data-testid="theme-mode-sepia" aria-pressed="false">Sepia</button>
+                <button type="button" class="mode-pill" data-theme-choice="dark" data-testid="theme-mode-dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+
+            <div class="popover-group">
+              <span class="popover-label">Accent Color</span>
+              <div class="swatch-row" role="group" aria-label="Accent color">
+                <button type="button" class="swatch-btn" data-accent-choice="petrol" data-testid="accent-swatch-petrol" aria-pressed="true" aria-label="Nordic Petrol" title="Nordic Petrol"><span class="swatch-dot petrol"></span></button>
+                <button type="button" class="swatch-btn" data-accent-choice="forest" data-testid="accent-swatch-forest" aria-pressed="false" aria-label="Forest Sage" title="Forest Sage"><span class="swatch-dot forest"></span></button>
+                <button type="button" class="swatch-btn" data-accent-choice="cobalt" data-testid="accent-swatch-cobalt" aria-pressed="false" aria-label="Steel Cobalt" title="Steel Cobalt"><span class="swatch-dot cobalt"></span></button>
+                <button type="button" class="swatch-btn" data-accent-choice="terracotta" data-testid="accent-swatch-terracotta" aria-pressed="false" aria-label="Terracotta" title="Terracotta"><span class="swatch-dot terracotta"></span></button>
+                <button type="button" class="swatch-btn" data-accent-choice="slate" data-testid="accent-swatch-slate" aria-pressed="false" aria-label="Graphite Slate" title="Graphite Slate"><span class="swatch-dot slate"></span></button>
+              </div>
+              <p class="popover-caption" id="accent-caption" data-testid="accent-caption">Light &middot; Nordic Petrol</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Quick Light / Dark toggle">
           <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
@@ -76,87 +111,111 @@
   <main id="main" data-testid="main-content">
     <!-- Hero -->
     <section class="hero" id="top" data-testid="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow" data-testid="hero-eyebrow">Software Quality &amp; Test Automation</p>
-          <h1 data-testid="hero-name">Jalaj Sadhu</h1>
-          <p class="hero-role" data-testid="hero-role">QA Automation Engineer &middot; C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tricentis Tosca &middot; API Testing</p>
-          <p class="hero-lead" data-testid="hero-summary">
-            I am a QA Automation Engineer with <strong>5+ years of combined experience</strong> in software testing and quality assurance across medical devices, embedded systems, IoT platforms, web and mobile applications, and gaming.
-            My experience includes designing and executing test scenarios, functional and regression testing, API validation, defect investigation, and automation using <strong>Tricentis Tosca, FlaUI, Playwright and Postman</strong>.
-            I am strengthening my automation development skills with <strong>C#, .NET and NUnit</strong>, with a focus on building maintainable, reusable test automation solutions.
-            Having worked in <strong>India, Poland and the United Kingdom</strong>, I bring international work experience and an adaptable approach to software quality.
-          </p>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow" data-testid="hero-eyebrow">Software Quality &amp; Test Automation</p>
+            <h1 data-testid="hero-name">Jalaj Sadhu</h1>
+            <p class="hero-role" data-testid="hero-role">QA Automation Engineer &middot; C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tricentis Tosca &middot; API Testing</p>
+            <p class="hero-lead" data-testid="hero-summary">
+              I am a QA Automation Engineer with <strong>5+ years of combined experience</strong> in software testing and quality assurance across medical devices, embedded systems, IoT platforms, web and mobile applications, and gaming.
+              My experience includes designing and executing test scenarios, functional and regression testing, API validation, defect investigation, and automation using <strong>Tricentis Tosca, FlaUI, Playwright and Postman</strong>.
+              I am strengthening my automation development skills with <strong>C#, .NET and NUnit</strong>, with a focus on building maintainable, reusable test automation solutions.
+              Having worked in <strong>India, Poland and the United Kingdom</strong>, I bring international work experience and an adaptable approach to software quality.
+            </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" data-testid="hero-request-cv" href="#contact">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Request Full CV
-            </a>
-            <a class="btn btn-secondary" data-testid="hero-explore-projects" href="#projects">Explore Projects</a>
-            <button class="btn btn-ghost" id="print-profile" data-testid="hero-print-profile" type="button">Print Profile</button>
+            <div class="hero-actions">
+              <a class="btn btn-primary" data-testid="hero-request-cv" href="#contact">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Request Full CV
+              </a>
+              <a class="btn btn-secondary" data-testid="hero-explore-projects" href="#projects">Explore Projects</a>
+              <button class="btn btn-ghost" id="print-profile" data-testid="hero-print-profile" type="button">Print Profile</button>
+            </div>
+
+            <div class="hero-meta-links">
+              <span data-testid="hero-location">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                India (IST &middot; UTC+5:30)
+              </span>
+              <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="hero-linkedin-link" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <span data-testid="hero-privacy-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Privacy-Protected Contact
+              </span>
+            </div>
           </div>
 
-          <div class="hero-meta-links">
-            <span data-testid="hero-location">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              India (IST &middot; UTC+5:30)
-            </span>
-            <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="hero-linkedin-link" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn
-            </a>
-            <span data-testid="hero-privacy-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Privacy-Protected Contact
-            </span>
-          </div>
+          <aside class="snapshot" data-testid="profile-snapshot" aria-label="Profile Snapshot">
+            <div class="snapshot-header">
+              <button type="button" class="profile-photo-btn" id="photo-lightbox-trigger" data-testid="profile-photo-trigger" aria-label="Enlarge portrait photo" title="Click to enlarge">
+                <img
+                  class="profile-photo"
+                  src="assets/profile.jpg"
+                  alt="Portrait of Jalaj Sadhu"
+                  width="92"
+                  height="92"
+                  decoding="async"
+                  data-testid="profile-photo"
+                />
+              </button>
+              <div class="snapshot-identity">
+                <p class="snapshot-name">Jalaj Sadhu</p>
+                <h2 class="snapshot-title">Profile at a Glance</h2>
+              </div>
+            </div>
+            <dl class="snapshot-list">
+              <div class="snapshot-row">
+                <dt>QA Experience</dt>
+                <dd data-testid="snapshot-experience">5+ Years (Automation &amp; Manual Validation)</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>Core Automation Tools</dt>
+                <dd data-testid="snapshot-tools">C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tosca</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>Education</dt>
+                <dd data-testid="snapshot-education">B.Sc. Computer Engineering &mdash; Vistula University, Warsaw (EU)</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>International Background</dt>
+                <dd data-testid="snapshot-international">India &middot; Poland &middot; United Kingdom</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>Availability</dt>
+                <dd data-testid="snapshot-availability">Full-Time &middot; On-site, Hybrid &amp; Remote</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
-        <aside class="snapshot" data-testid="profile-snapshot" aria-label="Profile Snapshot">
-          <div class="snapshot-header">
-            <img
-              class="profile-photo"
-              src="assets/profile.jpg"
-              alt="Portrait of Jalaj Sadhu"
-              width="92"
-              height="92"
-              decoding="async"
-              data-testid="profile-photo"
-            />
-            <div class="snapshot-identity">
-              <p class="snapshot-name">Jalaj Sadhu</p>
-              <h2 class="snapshot-title">Profile at a Glance</h2>
-            </div>
-          </div>
-          <dl class="snapshot-list">
-            <div class="snapshot-row">
-              <dt>QA Experience</dt>
-              <dd data-testid="snapshot-experience">5+ Years (Automation &amp; Manual Validation)</dd>
-            </div>
-            <div class="snapshot-row">
-              <dt>Core Automation Tools</dt>
-              <dd data-testid="snapshot-tools">C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tosca</dd>
-            </div>
-            <div class="snapshot-row">
-              <dt>Education</dt>
-              <dd data-testid="snapshot-education">B.Sc. Computer Engineering &mdash; Vistula University, Warsaw (EU)</dd>
-            </div>
-            <div class="snapshot-row">
-              <dt>International Background</dt>
-              <dd data-testid="snapshot-international">India &middot; Poland &middot; United Kingdom</dd>
-            </div>
-            <div class="snapshot-row">
-              <dt>Availability</dt>
-              <dd data-testid="snapshot-availability">Full-Time &middot; On-site, Hybrid &amp; Remote</dd>
-            </div>
-          </dl>
-        </aside>
+        <!-- Interactive Quick-Jump Metrics Strip -->
+        <div class="hero-stats" data-testid="hero-stats" aria-label="Career highlights">
+          <button type="button" class="stat-card" data-stat-action="experience" data-testid="stat-experience">
+            <span class="stat-value">5+ Years</span>
+            <span class="stat-label">QA &amp; Automation Experience &rarr;</span>
+          </button>
+          <button type="button" class="stat-card" data-stat-action="projects" data-testid="stat-projects">
+            <span class="stat-value">7 Systems</span>
+            <span class="stat-label">Case Studies &rarr;</span>
+          </button>
+          <button type="button" class="stat-card" data-stat-action="skills" data-testid="stat-skills">
+            <span class="stat-value">40+ Skills</span>
+            <span class="stat-label">Filter by Tooling &rarr;</span>
+          </button>
+          <button type="button" class="stat-card" data-stat-action="countries" data-testid="stat-countries">
+            <span class="stat-value">3 Countries</span>
+            <span class="stat-label">View Full History (7) &rarr;</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- Core Focus Areas -->
-    <section id="expertise" data-testid="expertise-section">
+    <section id="expertise" data-testid="expertise-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -197,7 +256,7 @@
     </section>
 
     <!-- Experience (Interactive View Switcher) -->
-    <section id="experience" data-testid="experience-section">
+    <section id="experience" data-testid="experience-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -216,7 +275,7 @@
     </section>
 
     <!-- Projects (Searchable, Filterable & Case-Study Modal) -->
-    <section id="projects" data-testid="projects-section">
+    <section id="projects" data-testid="projects-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -252,7 +311,7 @@
     </section>
 
     <!-- Interactive Skills Matrix -->
-    <section id="skills" data-testid="skills-section">
+    <section id="skills" data-testid="skills-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -270,7 +329,7 @@
     </section>
 
     <!-- Education & Professional Training -->
-    <section id="credentials" data-testid="education-section">
+    <section id="credentials" data-testid="education-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -311,7 +370,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" data-testid="contact-section">
+    <section id="contact" data-testid="contact-section" data-reveal>
       <div class="container">
         <div class="contact-card">
           <div>
@@ -360,7 +419,12 @@
     </div>
   </footer>
 
-  <!-- Project Case-Study Modal -->
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" data-testid="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Project Case-Study Modal (with Prev/Next & Copy Summary) -->
   <div class="modal-backdrop" id="project-modal" data-testid="project-modal-backdrop" hidden>
     <div class="modal-panel" data-testid="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -392,8 +456,47 @@
       </div>
 
       <div class="modal-footer">
-        <span class="contact-note">NDA-safe summary &mdash; no proprietary data disclosed.</span>
+        <div class="modal-nav-group">
+          <button class="btn btn-secondary btn-sm" id="modal-prev" data-testid="project-modal-prev" type="button">&larr; Prev</button>
+          <button class="btn btn-secondary btn-sm" id="modal-next" data-testid="project-modal-next" type="button">Next &rarr;</button>
+          <button class="btn btn-ghost btn-sm" id="modal-copy" data-testid="project-modal-copy" type="button">Copy Summary</button>
+        </div>
         <button class="btn btn-primary btn-sm" id="modal-done" data-testid="project-modal-done" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Jump Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop" id="command-modal" data-testid="command-modal-backdrop" hidden>
+    <div class="modal-panel cmd-panel" data-testid="command-modal" role="dialog" aria-modal="true" aria-label="Quick Jump command palette">
+      <div class="cmd-search-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <label for="command-input" class="sr-only">Search sections, projects, themes, or actions</label>
+        <input class="cmd-input" id="command-input" data-testid="command-input" type="text" placeholder="Jump to section, project, theme, or color..." autocomplete="off" />
+        <button class="icon-btn" id="command-close" data-testid="command-close" type="button" aria-label="Close Quick Jump">&times;</button>
+      </div>
+      <ul class="cmd-list" id="command-list" data-testid="command-list"></ul>
+      <div class="cmd-hint-bar">
+        <span>&uarr;&darr; navigate &middot; Enter select</span>
+        <span>Esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="photo-modal" data-testid="photo-modal-backdrop" hidden>
+    <div class="modal-panel photo-lightbox-panel" data-testid="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="project-domain">Portrait</span>
+          <h2 id="photo-modal-title">Jalaj Sadhu</h2>
+        </div>
+        <button class="icon-btn" id="photo-close" data-testid="photo-modal-close" type="button" aria-label="Close portrait preview">&times;</button>
+      </div>
+      <img class="photo-lightbox-img" src="assets/profile.jpg" alt="Portrait of Jalaj Sadhu" width="320" height="320" />
+      <div class="modal-footer">
+        <span class="contact-note">EXIF-free headshot</span>
+        <button class="btn btn-primary btn-sm" id="photo-done" data-testid="photo-modal-done" type="button">Close</button>
       </div>
     </div>
   </div>
@@ -415,8 +518,8 @@
       </div>
 
       <div class="modal-section">
-        <h3>Local Browser Preference Only</h3>
-        <p>The light/dark theme toggle stores only a single preference key (<code>profile-theme</code>) inside your own browser&rsquo;s <code>localStorage</code>. It never leaves your device.</p>
+        <h3>Local Browser Preferences Only</h3>
+        <p>Theme and accent color selections store only two preference keys (<code>profile-theme</code> and <code>profile-accent</code>) inside your own browser&rsquo;s <code>localStorage</code>. They never leave your device.</p>
       </div>
 
       <div class="modal-section">

@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Design Tokens — Light & Dark Color Themes, Typography, Spacing & Elevation
+   Design Tokens — 3 Surface Modes (Light, Sepia, Dark) × 5 Accent Palettes
+   WCAG-oriented contrast pairs with zero external font/CDN dependencies.
    ========================================================================== */
 
 :root {
-  /* Palette: Light (Warm Alabaster & Nordic Petrol) */
+  /* Default Surface Mode: Light (Warm Alabaster) */
   --bg: #f6f7f5;
   --bg-elevated: #ffffff;
   --bg-subtle: #edf0f2;
@@ -13,7 +14,7 @@
   --border: #dde2e7;
   --border-strong: #c4cdd7;
 
-  /* Accent */
+  /* Default Accent: Nordic Petrol */
   --accent: #0f5c6e;
   --accent-hover: #0a4654;
   --accent-soft: #e6f1f4;
@@ -49,6 +50,27 @@
   --duration-base: 220ms;
 }
 
+/* --------------------------------------------------------------------------
+   Surface Mode: Sepia (Warm Editorial Parchment)
+   -------------------------------------------------------------------------- */
+html[data-theme="sepia"] {
+  --bg: #f5efe3;
+  --bg-elevated: #fcf9f2;
+  --bg-subtle: #ebe3d3;
+  --ink: #272119;
+  --ink-secondary: #51463a;
+  --ink-muted: #706253;
+  --border: #dfd5c2;
+  --border-strong: #c8bba4;
+  --backdrop: rgba(39, 33, 25, 0.56);
+  --shadow-sm: 0 1px 2px rgba(39, 33, 25, 0.06);
+  --shadow-md: 0 12px 30px -18px rgba(39, 33, 25, 0.2);
+  --shadow-lg: 0 24px 60px -24px rgba(39, 33, 25, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Surface Mode: Dark (Deep Slate Charcoal)
+   -------------------------------------------------------------------------- */
 html[data-theme="dark"] {
   --bg: #0f1419;
   --bg-elevated: #161d24;
@@ -58,16 +80,85 @@ html[data-theme="dark"] {
   --ink-muted: #8b99a8;
   --border: #27323d;
   --border-strong: #394857;
+  --backdrop: rgba(4, 7, 10, 0.72);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 36px -20px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
 
+  /* Default Dark Accent: Nordic Petrol */
   --accent: #4fb3c8;
   --accent-hover: #71c6d7;
   --accent-soft: rgba(79, 179, 200, 0.14);
   --accent-ring: rgba(79, 179, 200, 0.34);
   --accent-ink: #0b1418;
+}
 
-  --backdrop: rgba(4, 7, 10, 0.72);
+/* --------------------------------------------------------------------------
+   Accent Palettes (Light & Sepia modes)
+   -------------------------------------------------------------------------- */
+html[data-accent="forest"] {
+  --accent: #1d6149;
+  --accent-hover: #144a37;
+  --accent-soft: #e6f2ed;
+  --accent-ring: rgba(29, 97, 73, 0.28);
+  --accent-ink: #ffffff;
+}
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 16px 36px -20px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
+html[data-accent="cobalt"] {
+  --accent: #1f4d7a;
+  --accent-hover: #163a5c;
+  --accent-soft: #e8f0f8;
+  --accent-ring: rgba(31, 77, 122, 0.28);
+  --accent-ink: #ffffff;
+}
+
+html[data-accent="terracotta"] {
+  --accent: #9c4621;
+  --accent-hover: #7d3618;
+  --accent-soft: #f7eae4;
+  --accent-ring: rgba(156, 70, 33, 0.28);
+  --accent-ink: #ffffff;
+}
+
+html[data-accent="slate"] {
+  --accent: #2f3b47;
+  --accent-hover: #1f2831;
+  --accent-soft: #e9edf1;
+  --accent-ring: rgba(47, 59, 71, 0.26);
+  --accent-ink: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Accent Palettes (Dark mode calibrated for crisp legibility)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"][data-accent="forest"] {
+  --accent: #58c79d;
+  --accent-hover: #7ad5b3;
+  --accent-soft: rgba(88, 199, 157, 0.14);
+  --accent-ring: rgba(88, 199, 157, 0.34);
+  --accent-ink: #0a1813;
+}
+
+html[data-theme="dark"][data-accent="cobalt"] {
+  --accent: #6aa9e9;
+  --accent-hover: #8cbef0;
+  --accent-soft: rgba(106, 169, 233, 0.15);
+  --accent-ring: rgba(106, 169, 233, 0.34);
+  --accent-ink: #0a1420;
+}
+
+html[data-theme="dark"][data-accent="terracotta"] {
+  --accent: #ea9468;
+  --accent-hover: #f1b08e;
+  --accent-soft: rgba(234, 148, 104, 0.15);
+  --accent-ring: rgba(234, 148, 104, 0.34);
+  --accent-ink: #1d100a;
+}
+
+html[data-theme="dark"][data-accent="slate"] {
+  --accent: #b8c6d6;
+  --accent-hover: #d2dde8;
+  --accent-soft: rgba(184, 198, 214, 0.14);
+  --accent-ring: rgba(184, 198, 214, 0.32);
+  --accent-ink: #11161c;
 }

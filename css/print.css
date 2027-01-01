@@ -14,6 +14,9 @@
   .coursework-toggle,
   .contact-btn-group,
   .modal-backdrop,
+  .appearance-popover,
+  .back-to-top,
+  .cmd-trigger,
   .toast,
   .footer-links {
     display: none !important;

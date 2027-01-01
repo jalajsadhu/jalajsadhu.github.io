@@ -2,8 +2,8 @@
  * Privacy-first Contact module:
  * - Assembles email client-side only on explicit click (blocks passive HTML scrapers)
  * - Clipboard copy with graceful fallback
- * - Accessible Privacy Notice modal explaining GDPR posture
- * - Automation-friendly data-testid attributes on revealed contact link
+ * - Accessible Privacy Notice modal and Profile Photo Lightbox
+ * - Returns helper APIs for Quick Jump Command Palette
  */
 
 import { CONTACT_CONFIG } from "../data/profile-data.js";
@@ -44,8 +44,9 @@ export function initContact() {
 
   let revealed = "";
 
-  if (revealBtn && emailDisplay && copyEmailBtn) {
-    revealBtn.addEventListener("click", () => {
+  function revealEmail() {
+    if (!revealBtn || !emailDisplay || !copyEmailBtn) return;
+    if (!revealed) {
       revealed = assembleEmail();
       const link = document.createElement("a");
       link.href = `mai${"lto:"}${revealed}?subject=${encodeURIComponent("QA Automation Opportunity / CV Request")}`;
@@ -58,8 +59,12 @@ export function initContact() {
 
       revealBtn.hidden = true;
       copyEmailBtn.hidden = false;
-      showToast("Email revealed — click to message or copy");
-    });
+    }
+    showToast("Email revealed — click to message or copy");
+  }
+
+  if (revealBtn && emailDisplay && copyEmailBtn) {
+    revealBtn.addEventListener("click", revealEmail);
 
     copyEmailBtn.addEventListener("click", async () => {
       if (!revealed) revealed = assembleEmail();
@@ -75,37 +80,54 @@ export function initContact() {
     });
   }
 
-  // Privacy notice modal
-  const openPrivacy = document.getElementById("open-privacy");
-  const privacyModal = document.getElementById("privacy-modal");
-  const closePrivacy = document.getElementById("privacy-close");
-  const privacyDone = document.getElementById("privacy-done");
-  let lastFocused = null;
+  // Reusable modal helper for Privacy Notice & Photo Lightbox
+  function bindSimpleModal({ openEl, backdropEl, closeEl, doneEl }) {
+    if (!backdropEl) return { open: () => {} };
+    let lastFocused = null;
 
-  function showPrivacyModal() {
-    if (!privacyModal) return;
-    lastFocused = document.activeElement;
-    privacyModal.hidden = false;
-    document.body.classList.add("modal-open");
-    closePrivacy.focus();
-  }
+    function open() {
+      lastFocused = document.activeElement;
+      backdropEl.hidden = false;
+      document.body.classList.add("modal-open");
+      if (closeEl) closeEl.focus();
+    }
 
-  function hidePrivacyModal() {
-    if (!privacyModal || privacyModal.hidden) return;
-    privacyModal.hidden = true;
-    document.body.classList.remove("modal-open");
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
-  }
+    function close() {
+      if (backdropEl.hidden) return;
+      backdropEl.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    }
 
-  if (openPrivacy && privacyModal) {
-    openPrivacy.addEventListener("click", showPrivacyModal);
-    closePrivacy.addEventListener("click", hidePrivacyModal);
-    privacyDone.addEventListener("click", hidePrivacyModal);
-    privacyModal.addEventListener("click", (event) => {
-      if (event.target === privacyModal) hidePrivacyModal();
+    if (openEl) openEl.addEventListener("click", open);
+    if (closeEl) closeEl.addEventListener("click", close);
+    if (doneEl) doneEl.addEventListener("click", close);
+    backdropEl.addEventListener("click", (event) => {
+      if (event.target === backdropEl) close();
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !privacyModal.hidden) hidePrivacyModal();
+      if (event.key === "Escape" && !backdropEl.hidden) close();
     });
+
+    return { open, close };
   }
+
+  const privacyApi = bindSimpleModal({
+    openEl: document.getElementById("open-privacy"),
+    backdropEl: document.getElementById("privacy-modal"),
+    closeEl: document.getElementById("privacy-close"),
+    doneEl: document.getElementById("privacy-done"),
+  });
+
+  bindSimpleModal({
+    openEl: document.getElementById("photo-lightbox-trigger"),
+    backdropEl: document.getElementById("photo-modal"),
+    closeEl: document.getElementById("photo-close"),
+    doneEl: document.getElementById("photo-done"),
+  });
+
+  return {
+    revealEmail,
+    openPrivacy: privacyApi.open,
+  };
 }

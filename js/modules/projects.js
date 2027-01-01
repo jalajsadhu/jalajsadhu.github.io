@@ -3,11 +3,13 @@
  * - Category filter pills with live counts
  * - Instant keyword search
  * - Cross-filtering triggered by clicking skills in the Skills Matrix
- * - Accessible Case-Study detail modal with keyboard & focus management
+ * - Accessible Case-Study detail modal with Prev/Next navigation (buttons + Arrow keys),
+ *   Copy Summary action, and focus restoration
  * - Automation-friendly data-testid attributes on every dynamic element
  */
 
 import { PROJECTS, PROJECT_CATEGORIES } from "../data/profile-data.js";
+import { showToast } from "./toast.js";
 
 function normalize(str) {
   return String(str || "").toLowerCase().trim();
@@ -21,6 +23,22 @@ export function countProjectsForSkill(skillName) {
       .toLowerCase();
     return haystack.includes(needle);
   }).length;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
 }
 
 export function initProjects({ onSkillChange } = {}) {
@@ -43,8 +61,13 @@ export function initProjects({ onSkillChange } = {}) {
   const modalTags = document.getElementById("modal-tags");
   const modalClose = document.getElementById("modal-close");
   const modalDone = document.getElementById("modal-done");
+  const modalPrev = document.getElementById("modal-prev");
+  const modalNext = document.getElementById("modal-next");
+  const modalCopy = document.getElementById("modal-copy");
 
-  if (!filterBar || !grid) return { applySkillFilter: () => {} };
+  if (!filterBar || !grid) {
+    return { applySkillFilter: () => {}, openProjectById: () => {} };
+  }
 
   const state = {
     category: "all",
@@ -53,11 +76,9 @@ export function initProjects({ onSkillChange } = {}) {
   };
 
   let lastFocused = null;
+  let activeProjectIndex = -1;
 
-  function openModal(project, triggerEl) {
-    if (!backdrop) return;
-    lastFocused = triggerEl || document.activeElement;
-
+  function renderModalContent(project) {
     backdrop.dataset.activeProject = project.id;
     modalDomain.textContent = `${project.domain} · ${project.org}`;
     modalTitle.textContent = project.title;
@@ -87,16 +108,30 @@ export function initProjects({ onSkillChange } = {}) {
       span.textContent = tag;
       modalTags.appendChild(span);
     });
+  }
+
+  function openModal(project, triggerEl) {
+    if (!backdrop) return;
+    lastFocused = triggerEl || document.activeElement;
+    activeProjectIndex = PROJECTS.findIndex((p) => p.id === project.id);
+    renderModalContent(project);
 
     backdrop.hidden = false;
     document.body.classList.add("modal-open");
     modalClose.focus();
   }
 
+  function navigateModal(delta) {
+    if (!backdrop || backdrop.hidden || activeProjectIndex < 0) return;
+    activeProjectIndex = (activeProjectIndex + delta + PROJECTS.length) % PROJECTS.length;
+    renderModalContent(PROJECTS[activeProjectIndex]);
+  }
+
   function closeModal() {
     if (!backdrop || backdrop.hidden) return;
     backdrop.hidden = true;
     delete backdrop.dataset.activeProject;
+    activeProjectIndex = -1;
     document.body.classList.remove("modal-open");
     if (lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus();
@@ -106,11 +141,27 @@ export function initProjects({ onSkillChange } = {}) {
   if (backdrop) {
     modalClose.addEventListener("click", closeModal);
     modalDone.addEventListener("click", closeModal);
+    if (modalPrev) modalPrev.addEventListener("click", () => navigateModal(-1));
+    if (modalNext) modalNext.addEventListener("click", () => navigateModal(1));
+    if (modalCopy) {
+      modalCopy.addEventListener("click", async () => {
+        const project = PROJECTS[activeProjectIndex];
+        if (!project) return;
+        const summary = `${project.title} (${project.domain} · ${project.org})\n${project.summary}\nTools: ${project.tags.join(", ")}`;
+        await copyText(summary);
+        showToast("Case-study summary copied");
+      });
+    }
+
     backdrop.addEventListener("click", (event) => {
       if (event.target === backdrop) closeModal();
     });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !backdrop.hidden) closeModal();
+      if (backdrop.hidden) return;
+      if (event.key === "Escape") closeModal();
+      else if (event.key === "ArrowLeft") navigateModal(-1);
+      else if (event.key === "ArrowRight") navigateModal(1);
     });
   }
 
@@ -298,6 +349,10 @@ export function initProjects({ onSkillChange } = {}) {
       if (searchInput) searchInput.value = "";
       renderFilterButtons();
       renderProjects();
+    },
+    openProjectById(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      if (project) openModal(project, document.activeElement);
     },
   };
 }

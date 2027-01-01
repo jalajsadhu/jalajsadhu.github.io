@@ -112,4 +112,10 @@ export function initExperience() {
   allBtn.addEventListener("click", () => render("all"));
 
   render("qa");
+
+  return {
+    setMode(mode) {
+      render(mode === "all" ? "all" : "qa");
+    },
+  };
 }
