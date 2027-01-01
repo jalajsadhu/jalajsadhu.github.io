@@ -72,7 +72,7 @@ export function initNavigation() {
     experience: "var(--cobalt)",
     projects: "var(--forest)",
     skills: "var(--terracotta)",
-    credentials: "var(--slate)",
+    education: "var(--slate)",
     contact: "var(--petrol)",
   };
   const sections = document.querySelectorAll("main section[id]");

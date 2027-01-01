@@ -13,7 +13,7 @@ Recommended locator priority: **ARIA role / accessible label â†’ `data-testid` â
 | Reading progress bar | `scroll-progress` |
 | Header / Primary nav | `site-header`, `primary-nav`, `nav-links` |
 | Brand link | `brand-link` |
-| Nav links | `nav-link-expertise`, `nav-link-experience`, `nav-link-projects`, `nav-link-skills`, `nav-link-credentials`, `nav-link-contact` |
+| Nav links | `nav-link-expertise`, `nav-link-experience`, `nav-link-projects`, `nav-link-skills`, `nav-link-education`, `nav-link-contact` |
 | Theme toggle | `theme-toggle` |
 | Header Request CV | `header-request-cv` |
 | Mobile menu toggle | `menu-toggle` |
@@ -61,7 +61,7 @@ Project IDs: `medical-imaging`, `som-devkit`, `iot-asset-tracking`, `live-tv`, `
 | Count badge | `skill-count-<slug>` |
 | Non-clickable skill | `skill-item-<slug>` |
 
-### Education & Professional Training (`#credentials`)
+### Education & Professional Training (`#education`)
 | Element | `data-testid` |
 | :--- | :--- |
 | Heading | `education-heading` |
@@ -75,7 +75,8 @@ Project IDs: `medical-imaging`, `som-devkit`, `iot-asset-tracking`, `live-tv`, `
 | :--- | :--- |
 | Email display & actions | `contact-email-display`, `contact-reveal-email`, `contact-email-link`, `contact-copy-email` |
 | LinkedIn actions | `contact-linkedin-link`, `contact-copy-linkedin`, `contact-open-linkedin` |
-| Location & timezone | `contact-location`, `contact-timezone` |
+| HR Contact Form | `contact-form`, `contact-input-name`, `contact-input-company`, `contact-input-email`, `contact-input-subject`, `contact-input-message`, `contact-form-error`, `contact-form-submit`, `contact-form-copy`, `contact-form-status` |
+| Google Form (shown when configured) | `contact-google-form-row`, `contact-google-form-link`, `contact-form-google-btn` |
 | Privacy button & modal | `footer-privacy-btn`, `privacy-modal-backdrop`, `privacy-modal`, `privacy-modal-close`, `privacy-modal-done` |
 
 ## Example Playwright Smoke Test

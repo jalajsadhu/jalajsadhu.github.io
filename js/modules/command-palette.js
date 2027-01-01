@@ -25,7 +25,7 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
     { id: "nav-experience", group: "Navigate", label: "Go to Professional Experience", keywords: "work career einfochips testronic", run: () => jumpTo("#experience") },
     { id: "nav-projects", group: "Navigate", label: "Go to Projects Explorer", keywords: "systems products portfolio", run: () => jumpTo("#projects") },
     { id: "nav-skills", group: "Navigate", label: "Go to Skills & Tooling", keywords: "tools stack c# flaui nunit playwright tosca", run: () => jumpTo("#skills") },
-    { id: "nav-education", group: "Navigate", label: "Go to Education & Professional Training", keywords: "degree vistula certifications istqb aws edureka", run: () => jumpTo("#credentials") },
+    { id: "nav-education", group: "Navigate", label: "Go to Education & Professional Training", keywords: "degree vistula certifications istqb aws edureka", run: () => jumpTo("#education") },
     { id: "nav-contact", group: "Navigate", label: "Go to Contact", keywords: "email linkedin hire connect", run: () => jumpTo("#contact") },
 
     {

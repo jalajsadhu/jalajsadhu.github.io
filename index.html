@@ -42,7 +42,7 @@
 
   <header class="site-header" data-testid="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" data-testid="brand-link" aria-label="Jalaj Sadhu Home">
+      <a href="/" class="brand" data-testid="brand-link" aria-label="Jalaj Sadhu Home">
         <span class="brand-mark" aria-hidden="true">JS</span>
         <span>Jalaj Sadhu</span>
       </a>
@@ -53,7 +53,7 @@
           <li><a href="#experience" data-testid="nav-link-experience">Experience</a></li>
           <li><a href="#projects" data-testid="nav-link-projects">Projects</a></li>
           <li><a href="#skills" data-testid="nav-link-skills">Skills</a></li>
-          <li><a href="#credentials" data-testid="nav-link-credentials">Education &amp; Training</a></li>
+          <li><a href="#education" data-testid="nav-link-education">Education &amp; Training</a></li>
           <li><a href="#contact" data-testid="nav-link-contact">Contact</a></li>
         </ul>
       </nav>
@@ -295,7 +295,7 @@
     </section>
 
     <!-- Education & Professional Training (Graphite Slate) -->
-    <section id="credentials" class="theme-slate" data-testid="education-section" data-reveal>
+    <section id="education" class="theme-slate" data-testid="education-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -339,37 +339,83 @@
     <section id="contact" class="theme-petrol" data-testid="contact-section" data-reveal>
       <div class="container">
         <div class="contact-card">
-          <div>
-            <p class="section-kicker">Contact</p>
-            <h2>Let&rsquo;s Connect</h2>
-            <p>
-              Available for full-time roles in <strong>QA Automation, Software Quality Engineering, and Medical or Embedded System Validation</strong>. Happy to discuss your team&rsquo;s quality goals and share my full CV directly. To prevent spam, my email is revealed on click.
-            </p>
+          <div class="contact-left">
+            <div>
+              <p class="section-kicker">Contact</p>
+              <h2>Let&rsquo;s Connect</h2>
+              <p>
+                Available for full-time roles in <strong>QA Automation, Software Quality Engineering, and Medical or Embedded System Validation</strong>. Use the form to send an inquiry, or connect via email or LinkedIn.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <div class="contact-row" data-testid="contact-email-row">
+                <span id="email-display" data-testid="contact-email-display" class="email-slot masked">Hidden from automated scrapers</span>
+                <div class="contact-btn-group">
+                  <button class="btn btn-primary btn-sm" type="button" id="reveal-email" data-testid="contact-reveal-email">Show Email</button>
+                  <button class="btn btn-secondary btn-sm" type="button" id="copy-email" data-testid="contact-copy-email" hidden>Copy</button>
+                </div>
+              </div>
+              <div class="contact-row" data-testid="contact-linkedin-row">
+                <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-linkedin-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/jalajsadhu</a>
+                <div class="contact-btn-group">
+                  <button class="btn btn-secondary btn-sm" type="button" id="copy-linkedin" data-testid="contact-copy-linkedin">Copy</button>
+                  <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-open-linkedin" target="_blank" rel="noopener noreferrer">Open</a>
+                </div>
+              </div>
+              <div class="contact-row" id="google-form-row" data-testid="contact-google-form-row" hidden>
+                <span>Submit via Google Form</span>
+                <a class="btn btn-secondary btn-sm" id="google-form-link" data-testid="contact-google-form-link" href="#" target="_blank" rel="noopener noreferrer">Open Form</a>
+              </div>
+              <p class="contact-note">
+                Full CV, phone number, and references are shared directly upon recruiter request.
+              </p>
+            </div>
           </div>
 
-          <div class="contact-actions">
-            <div class="contact-row" data-testid="contact-email-row">
-              <span id="email-display" data-testid="contact-email-display" class="email-slot masked">Hidden from automated scrapers</span>
-              <div class="contact-btn-group">
-                <button class="btn btn-primary btn-sm" type="button" id="reveal-email" data-testid="contact-reveal-email">Show Email</button>
-                <button class="btn btn-secondary btn-sm" type="button" id="copy-email" data-testid="contact-copy-email" hidden>Copy</button>
+          <form class="contact-form" id="contact-form" data-testid="contact-form" novalidate>
+            <h3 class="form-title">Send a Recruiter Inquiry</h3>
+            <p class="form-subtitle">Opens a pre-filled email draft directly to my inbox &mdash; no third-party trackers.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="contact-name">Your Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="form-input" id="contact-name" data-testid="contact-input-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Martin" required />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-company">Company / Organization</label>
+                <input class="form-input" id="contact-company" data-testid="contact-input-company" name="company" type="text" autocomplete="organization" placeholder="e.g. Acme Tech" />
               </div>
             </div>
-            <div class="contact-row" data-testid="contact-linkedin-row">
-              <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-linkedin-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/jalajsadhu</a>
-              <div class="contact-btn-group">
-                <button class="btn btn-secondary btn-sm" type="button" id="copy-linkedin" data-testid="contact-copy-linkedin">Copy</button>
-                <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-open-linkedin" target="_blank" rel="noopener noreferrer">Open</a>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="contact-email">Work Email <span class="req" aria-hidden="true">*</span></label>
+                <input class="form-input" id="contact-email" data-testid="contact-input-email" name="email" type="email" autocomplete="email" placeholder="alex@company.com" required />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-subject">Role / Subject <span class="req" aria-hidden="true">*</span></label>
+                <input class="form-input" id="contact-subject" data-testid="contact-input-subject" name="subject" type="text" placeholder="QA Automation Engineer Role" required />
               </div>
             </div>
-            <div class="contact-row" data-testid="contact-location-row">
-              <span data-testid="contact-location">India (On-site, Hybrid &amp; Remote)</span>
-              <span class="contact-meta-badge" data-testid="contact-timezone">IST (UTC+5:30)</span>
+
+            <div class="form-field">
+              <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="form-textarea" id="contact-message" data-testid="contact-input-message" name="message" rows="4" placeholder="Share role details, interview process, or CV request..." required></textarea>
             </div>
-            <p class="contact-note">
-              Full CV, phone number, and references are shared directly upon recruiter request.
-            </p>
-          </div>
+
+            <p class="form-error" id="contact-form-error" data-testid="contact-form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="contact-form-submit" data-testid="contact-form-submit">Send via Email</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="contact-form-copy" data-testid="contact-form-copy">Copy Message</button>
+              <a class="btn btn-secondary btn-sm" id="contact-form-gdrive" data-testid="contact-form-google-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Google Form</a>
+            </div>
+
+            <div class="form-status" id="contact-form-status" data-testid="contact-form-status" role="status" aria-live="polite" hidden></div>
+          </form>
         </div>
       </div>
     </section>

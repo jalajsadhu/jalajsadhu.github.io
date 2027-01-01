@@ -13,8 +13,8 @@ export const CONTACT_CONFIG = {
   domainCodes: [103, 109, 97, 105, 108, 46, 99, 111, 109],
   linkedinUrl: "https://www.linkedin.com/in/jalajsadhu/",
   linkedinLabel: "linkedin.com/in/jalajsadhu",
-  locationLabel: "India (On-site, Hybrid & Remote)",
-  timezoneLabel: "IST (UTC+5:30)",
+  // Published Google Form responder link (automatically enables Google Form buttons in Contact).
+  googleFormUrl: "https://forms.gle/k2xBaPsN9kGeEmxZA",
 };
 
 export const EXPERIENCE_PRIMARY = [
