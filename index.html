@@ -9,8 +9,8 @@
   <!-- Privacy & Anti-Scraping Standards -->
   <meta name="robots" content="index, follow, noai, noimageai" />
   <meta name="referrer" content="no-referrer" />
-  <!-- Strict Content Security Policy: zero inline scripts/styles, zero external requests -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <!-- Strict Content Security Policy: zero inline scripts/styles; allows POST only to Google Forms -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
 
   <!-- Minimal Open Graph Preview (no email, phone, or street address) -->
   <meta property="og:type" content="website" />
@@ -363,10 +363,6 @@
                   <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-open-linkedin" target="_blank" rel="noopener noreferrer">Open</a>
                 </div>
               </div>
-              <div class="contact-row" id="google-form-row" data-testid="contact-google-form-row" hidden>
-                <span>Submit via Google Form</span>
-                <a class="btn btn-secondary btn-sm" id="google-form-link" data-testid="contact-google-form-link" href="#" target="_blank" rel="noopener noreferrer">Open Form</a>
-              </div>
               <p class="contact-note">
                 Full CV, phone number, and references are shared directly upon recruiter request.
               </p>
@@ -375,7 +371,7 @@
 
           <form class="contact-form" id="contact-form" data-testid="contact-form" novalidate>
             <h3 class="form-title">Send a Recruiter Inquiry</h3>
-            <p class="form-subtitle">Opens a pre-filled email draft directly to my inbox &mdash; no third-party trackers.</p>
+            <p class="form-subtitle">Submits directly via Google Forms &mdash; no new tab opens.</p>
 
             <div class="form-grid">
               <div class="form-field">
@@ -409,9 +405,7 @@
             <p class="form-error" id="contact-form-error" data-testid="contact-form-error" role="alert" hidden></p>
 
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit" id="contact-form-submit" data-testid="contact-form-submit">Send via Email</button>
-              <button class="btn btn-secondary btn-sm" type="button" id="contact-form-copy" data-testid="contact-form-copy">Copy Message</button>
-              <a class="btn btn-secondary btn-sm" id="contact-form-gdrive" data-testid="contact-form-google-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Google Form</a>
+              <button class="btn btn-primary" type="submit" id="contact-form-submit" data-testid="contact-form-submit">Send Inquiry</button>
             </div>
 
             <div class="form-status" id="contact-form-status" data-testid="contact-form-status" role="status" aria-live="polite" hidden></div>
@@ -426,7 +420,7 @@
       <div class="footer-top">
         <div class="footer-brand-copy">
           <span class="footer-copyright" data-testid="footer-copyright">&copy; <span id="year" data-testid="footer-year">2027</span> Jalaj Sadhu. All rights reserved.</span>
-          <span>Zero cookies &middot; Zero trackers &middot; Zero external requests</span>
+          <span>Zero cookies &middot; Zero trackers &middot; Direct Google Forms inquiry</span>
         </div>
 
         <div class="footer-theme-control" data-testid="footer-theme-control">
@@ -551,7 +545,7 @@
 
       <div class="modal-section">
         <h3>Zero Tracking &amp; Zero Cookies</h3>
-        <p>This website sets no tracking cookies, loads no analytics scripts, and makes zero calls to third-party font or CDN servers. Your IP address is never shared with external marketing or font providers.</p>
+        <p>This website sets no tracking cookies, loads no analytics scripts, and makes zero calls to third-party font or CDN servers while browsing. Submitting the Contact Form sends only the fields you enter directly to Google Forms (<code>docs.google.com</code>).</p>
       </div>
 
       <div class="modal-section">

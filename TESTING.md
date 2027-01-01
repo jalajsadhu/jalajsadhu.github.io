@@ -75,8 +75,7 @@ Project IDs: `medical-imaging`, `som-devkit`, `iot-asset-tracking`, `live-tv`, `
 | :--- | :--- |
 | Email display & actions | `contact-email-display`, `contact-reveal-email`, `contact-email-link`, `contact-copy-email` |
 | LinkedIn actions | `contact-linkedin-link`, `contact-copy-linkedin`, `contact-open-linkedin` |
-| HR Contact Form | `contact-form`, `contact-input-name`, `contact-input-company`, `contact-input-email`, `contact-input-subject`, `contact-input-message`, `contact-form-error`, `contact-form-submit`, `contact-form-copy`, `contact-form-status` |
-| Google Form (shown when configured) | `contact-google-form-row`, `contact-google-form-link`, `contact-form-google-btn` |
+| HR Contact Form (direct Google Forms submit) | `contact-form`, `contact-input-name`, `contact-input-company`, `contact-input-email`, `contact-input-subject`, `contact-input-message`, `contact-form-error`, `contact-form-submit`, `contact-form-status` |
 | Privacy button & modal | `footer-privacy-btn`, `privacy-modal-backdrop`, `privacy-modal`, `privacy-modal-close`, `privacy-modal-done` |
 
 ## Example Playwright Smoke Test

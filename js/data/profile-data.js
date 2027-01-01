@@ -13,8 +13,18 @@ export const CONTACT_CONFIG = {
   domainCodes: [103, 109, 97, 105, 108, 46, 99, 111, 109],
   linkedinUrl: "https://www.linkedin.com/in/jalajsadhu/",
   linkedinLabel: "linkedin.com/in/jalajsadhu",
-  // Published Google Form responder link (automatically enables Google Form buttons in Contact).
-  googleFormUrl: "https://forms.gle/k2xBaPsN9kGeEmxZA",
+  // Direct Google Form POST endpoint & entry IDs (submitted silently without opening a new tab).
+  googleForm: {
+    responseUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSd5qVKwm3Cyr8NivH4zsbs_o54D2m0CFuRqsRAEOh3LfZXUhw/formResponse",
+    fields: {
+      name: "entry.1800917841",
+      company: "entry.1521973950",
+      email: "entry.300159465",
+      subject: "entry.1322469084",
+      message: "entry.2134112037",
+    },
+  },
 };
 
 export const EXPERIENCE_PRIMARY = [

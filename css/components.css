@@ -1721,11 +1721,15 @@ button.chip.selected {
   margin: 0;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--terracotta) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--terracotta) 35%, transparent);
-  color: var(--terracotta);
+  background: color-mix(in srgb, var(--terracotta) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--terracotta) 38%, transparent);
+  color: #7e2e0f;
   font-size: 13px;
   font-weight: 500;
+}
+
+html[data-theme="dark"] .form-error {
+  color: var(--terracotta);
 }
 
 .form-status {

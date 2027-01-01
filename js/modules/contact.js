@@ -1,9 +1,8 @@
 /**
  * Privacy-first Contact module:
- * - Assembles email client-side only on explicit click or form submit (blocks passive HTML scrapers)
- * - Accessible HR Contact Form with inline validation, pre-filled mailto: draft, Copy Message helper,
- *   and optional Google Form links automatically enabled when CONTACT_CONFIG.googleFormUrl is set
- * - Clipboard copy with graceful fallback
+ * - Assembles email client-side only on explicit click (blocks passive HTML scrapers)
+ * - Direct HR Contact Form submission to Google Forms via fetch (no new tab, no page reload)
+ * - Clipboard copy with graceful fallback for Show Email & LinkedIn
  * - Accessible Privacy Notice modal and Profile Photo Lightbox
  * - Returns helper APIs for Quick Jump Command Palette
  */
@@ -35,16 +34,6 @@ async function copyText(text) {
 
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-function isSafeHttpsUrl(url) {
-  if (!url || typeof url !== "string") return false;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === "https:";
-  } catch {
-    return false;
-  }
 }
 
 export function initContact() {
@@ -96,32 +85,16 @@ export function initContact() {
     });
   }
 
-  // Enable optional Google Form links automatically when a valid HTTPS URL is configured
-  const hasGoogleForm = isSafeHttpsUrl(CONTACT_CONFIG.googleFormUrl);
-  const googleFormRow = document.getElementById("google-form-row");
-  const googleFormLink = document.getElementById("google-form-link");
-  const formGoogleBtn = document.getElementById("contact-form-gdrive");
-  if (hasGoogleForm) {
-    if (googleFormRow && googleFormLink) {
-      googleFormLink.href = CONTACT_CONFIG.googleFormUrl;
-      googleFormRow.hidden = false;
-    }
-    if (formGoogleBtn) {
-      formGoogleBtn.href = CONTACT_CONFIG.googleFormUrl;
-      formGoogleBtn.hidden = false;
-    }
-  }
-
-  // HR Contact Form (validates inline, opens pre-filled mailto: draft + Copy Message fallback)
+  // HR Contact Form — submits directly to Google Forms without opening a new tab
   const form = document.getElementById("contact-form");
   const nameInput = document.getElementById("contact-name");
   const companyInput = document.getElementById("contact-company");
   const emailInput = document.getElementById("contact-email");
   const subjectInput = document.getElementById("contact-subject");
   const messageInput = document.getElementById("contact-message");
+  const submitBtn = document.getElementById("contact-form-submit");
   const errorEl = document.getElementById("contact-form-error");
   const statusEl = document.getElementById("contact-form-status");
-  const copyFormBtn = document.getElementById("contact-form-copy");
 
   function readFormValues() {
     return {
@@ -152,25 +125,17 @@ export function initContact() {
     return null;
   }
 
-  function formatInquiryText(values) {
-    const lines = [
-      `Name: ${values.name}`,
-      values.company ? `Company: ${values.company}` : null,
-      `Reply Email: ${values.email}`,
-      `Role / Subject: ${values.subject}`,
-      "",
-      values.message,
-    ].filter((line) => line !== null);
-    return lines.join("\n");
-  }
-
   if (form) {
+    let submitting = false;
+
     form.addEventListener("input", () => {
       if (errorEl && !errorEl.hidden) errorEl.hidden = true;
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitting) return;
+
       const values = readFormValues();
       const validation = validateForm(values);
       if (validation) {
@@ -178,45 +143,52 @@ export function initContact() {
         return;
       }
 
-      if (errorEl) errorEl.hidden = true;
-      const recipient = assembleEmail();
-      const subject = `[Portfolio Inquiry] ${values.subject}`;
-      const body = formatInquiryText(values);
-      const mailtoHref = `mai${"lto:"}${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      // Trigger visitor's default email client without exposing recipient in static HTML
-      const tempLink = document.createElement("a");
-      tempLink.href = mailtoHref;
-      tempLink.style.display = "none";
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      document.body.removeChild(tempLink);
-
-      if (statusEl) {
-        statusEl.textContent = hasGoogleForm
-          ? "Email draft prepared in your mail app. No mail app configured? Use Copy Message or submit via Google Form."
-          : "Email draft prepared in your mail app. No mail app configured? Click Copy Message and send it directly.";
-        statusEl.hidden = false;
-      }
-      showToast("Email draft opened in your mail app");
-    });
-  }
-
-  if (copyFormBtn) {
-    copyFormBtn.addEventListener("click", async () => {
-      const values = readFormValues();
-      const validation = validateForm(values);
-      if (validation) {
-        showFormError(validation.msg, validation.el);
+      const gf = CONTACT_CONFIG.googleForm;
+      if (!gf || !gf.responseUrl || !gf.fields) {
+        showFormError("Form endpoint is not configured. Please use Show Email or LinkedIn.");
         return;
       }
+
+      const params = new URLSearchParams();
+      params.append(gf.fields.name, values.name);
+      params.append(gf.fields.company, values.company);
+      params.append(gf.fields.email, values.email);
+      params.append(gf.fields.subject, values.subject);
+      params.append(gf.fields.message, values.message);
+
+      submitting = true;
       if (errorEl) errorEl.hidden = true;
-      await copyText(formatInquiryText(values));
-      if (statusEl) {
-        statusEl.textContent = "Inquiry copied — paste it into any email client or LinkedIn message.";
-        statusEl.hidden = false;
+      if (statusEl) statusEl.hidden = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
       }
-      showToast("Inquiry message copied");
+
+      try {
+        // Google Forms accepts urlencoded POSTs and responds without CORS headers (opaque response).
+        await fetch(gf.responseUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: params,
+        });
+
+        form.reset();
+        if (statusEl) {
+          statusEl.textContent = "Thank you! Your inquiry has been sent. I will get back to you shortly.";
+          statusEl.hidden = false;
+        }
+        showToast("Inquiry submitted successfully");
+      } catch {
+        showFormError(
+          "Could not submit right now (check your connection or network blocker). Please use Show Email or LinkedIn."
+        );
+      } finally {
+        submitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Inquiry";
+        }
+      }
     });
   }
 
