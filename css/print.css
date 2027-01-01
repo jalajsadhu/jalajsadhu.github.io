@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Dedicated Print / Save-as-PDF Stylesheet
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .scroll-progress,
+  .hero-actions,
+  .segmented-control,
+  .projects-toolbar,
+  .results-bar,
+  .skills-hint,
+  .project-cta,
+  .coursework-toggle,
+  .contact-btn-group,
+  .modal-backdrop,
+  .toast,
+  .footer-links {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #141a21 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  section,
+  .hero {
+    padding: 16px 0 !important;
+    border-bottom: 1px solid #d0d7de !important;
+  }
+
+  .role-card,
+  .project-card,
+  .skill-group,
+  .cred-item,
+  .snapshot,
+  .contact-card,
+  .lang-item {
+    box-shadow: none !important;
+    border-color: #d0d7de !important;
+    break-inside: avoid;
+  }
+
+  .projects-grid,
+  .skills-grid,
+  .credentials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .coursework-list {
+    display: flex !important;
+  }
+
+  a {
+    color: #141a21 !important;
+    text-decoration: none !important;
+  }
+}

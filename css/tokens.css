@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Design Tokens — Light & Dark Color Themes, Typography, Spacing & Elevation
+   ========================================================================== */
+
+:root {
+  /* Palette: Light (Warm Alabaster & Nordic Petrol) */
+  --bg: #f6f7f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #edf0f2;
+  --ink: #141a21;
+  --ink-secondary: #414e5d;
+  --ink-muted: #5f6f80;
+  --border: #dde2e7;
+  --border-strong: #c4cdd7;
+
+  /* Accent */
+  --accent: #0f5c6e;
+  --accent-hover: #0a4654;
+  --accent-soft: #e6f1f4;
+  --accent-ring: rgba(15, 92, 110, 0.28);
+  --accent-ink: #ffffff;
+
+  /* Semantic surfaces */
+  --backdrop: rgba(15, 20, 25, 0.56);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 26, 33, 0.05);
+  --shadow-md: 0 12px 30px -18px rgba(20, 26, 33, 0.18);
+  --shadow-lg: 0 24px 60px -24px rgba(20, 26, 33, 0.28);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container: 1120px;
+  --header-h: 68px;
+
+  /* Typography — local system stacks for zero external requests (GDPR-safe) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
+
+html[data-theme="dark"] {
+  --bg: #0f1419;
+  --bg-elevated: #161d24;
+  --bg-subtle: #1d2630;
+  --ink: #eef2f5;
+  --ink-secondary: #bcc7d2;
+  --ink-muted: #8b99a8;
+  --border: #27323d;
+  --border-strong: #394857;
+
+  --accent: #4fb3c8;
+  --accent-hover: #71c6d7;
+  --accent-soft: rgba(79, 179, 200, 0.14);
+  --accent-ring: rgba(79, 179, 200, 0.34);
+  --accent-ink: #0b1418;
+
+  --backdrop: rgba(4, 7, 10, 0.72);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 36px -20px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
+}

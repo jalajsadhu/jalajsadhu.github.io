@@ -6,397 +6,82 @@
   <title>Jalaj Sadhu | QA Automation Engineer | C#, FlaUI &amp; Playwright</title>
   <meta name="description" content="QA Automation Engineer skilled in C#, FlaUI, NUnit, Playwright, Tricentis Tosca and API testing, with experience across medical devices, embedded systems, IoT, web/TV and gaming." />
 
-  <!-- Privacy & Anti-Scraping Meta Tags -->
-  <!-- Default: keep searchable/AI scrapers out while allowing anyone with your Resume link to view cleanly. -->
-  <!-- If you later want Google to index your site, change this to: index, follow -->
+  <!-- Privacy & Anti-Scraping Standards -->
   <meta name="robots" content="index, follow, noai, noimageai" />
   <meta name="referrer" content="no-referrer" />
+  <!-- Strict Content Security Policy: zero inline scripts/styles, zero external requests -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
 
-  <!-- Inline SVG Favicon (zero external requests, zero 404 errors) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c6e'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E" />
-
-  <!-- Minimal Open Graph Preview (no email, no phone, no city address) -->
+  <!-- Minimal Open Graph Preview (no email, phone, or street address) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Jalaj Sadhu | QA Automation Engineer" />
   <meta property="og:description" content="QA Automation Engineer skilled in C#, FlaUI, NUnit, Playwright, Tricentis Tosca and API testing across medical devices, embedded systems, IoT, web/TV and gaming." />
 
-  <!--
-    GDPR Note (Germany / EU):
-    No external fonts (e.g., Google Fonts), analytics, pixels, or cookies are loaded.
-    Every asset runs locally from this single file so zero visitor IPs leak to third parties.
-  -->
+  <!-- Local SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <style>
-    :root {
-      --bg: #f6f7f5;
-      --bg-elevated: #ffffff;
-      --bg-subtle: #eef1f2;
-      --ink: #141a21;
-      --ink-secondary: #43505f;
-      --ink-muted: #667586;
-      --border: #dde2e7;
-      --border-strong: #c7d0d9;
-      --accent: #0f5c6e;
-      --accent-hover: #0b4755;
-      --accent-soft: #e7f2f4;
-      --accent-ink: #ffffff;
-      --warn-bg: #f7f3e8;
-      --warn-ink: #6f5314;
-      --warn-border: #e5d8b2;
-      --shadow-sm: 0 1px 2px rgba(20, 26, 33, 0.05);
-      --shadow-md: 0 10px 30px -18px rgba(20, 26, 33, 0.16);
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --container: 1120px;
-      --header-h: 68px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
 
-    html[data-theme="dark"] {
-      --bg: #0f1419;
-      --bg-elevated: #161d24;
-      --bg-subtle: #1d2630;
-      --ink: #eef2f5;
-      --ink-secondary: #bcc7d2;
-      --ink-muted: #8b99a8;
-      --border: #27323d;
-      --border-strong: #374554;
-      --accent: #4fb3c8;
-      --accent-hover: #71c6d7;
-      --accent-soft: rgba(79, 179, 200, 0.13);
-      --accent-ink: #0b1418;
-      --warn-bg: rgba(217, 174, 78, 0.12);
-      --warn-ink: #e8c776;
-      --warn-border: rgba(217, 174, 78, 0.28);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 16px 36px -20px rgba(0, 0, 0, 0.5);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + 20px);
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: var(--ink);
-      background-color: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-hover); }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 0; z-index: 200;
-      background: var(--accent); color: var(--accent-ink); padding: 10px 16px; font-weight: 600;
-    }
-    .skip-link:focus { left: 12px; top: 12px; border-radius: var(--radius-sm); }
-
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 100; height: var(--header-h);
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; }
-    .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; margin: 0; padding: 0; }
-    .nav-links a { color: var(--ink-secondary); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--ink-secondary);
-      display: grid; place-items: center; cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .icon-btn:hover { border-color: var(--border-strong); color: var(--ink); }
-    .menu-btn { display: none; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
-      font-family: var(--font-sans); cursor: pointer; border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
-    .btn-secondary { background: var(--bg-elevated); color: var(--ink); border-color: var(--border-strong); }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-ghost { background: transparent; color: var(--ink-secondary); padding: 8px 12px; font-weight: 500; }
-    .btn-ghost:hover { color: var(--accent); background: var(--accent-soft); }
-    .btn-sm { padding: 7px 13px; font-size: 13px; }
-
-    /* Hero */
-    .hero { padding: 68px 0 56px; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr); gap: 48px; align-items: start; }
-    .eyebrow { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; margin: 0 0 14px; color: var(--ink); }
-    .hero-role { font-size: clamp(1.1rem, 2.2vw, 1.32rem); font-weight: 600; color: var(--ink-secondary); margin: 0 0 20px; letter-spacing: -0.015em; }
-    .hero-lead { font-size: 16.5px; line-height: 1.7; color: var(--ink-secondary); max-width: 60ch; margin: 0 0 28px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
-    .hero-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13.5px; color: var(--ink-muted); }
-    .hero-meta-links a, .hero-meta-links span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-secondary); }
-    .hero-meta-links a:hover { color: var(--accent); }
-
-    /* Snapshot Card */
-    .snapshot { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow-md); }
-    .profile-photo { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); margin-bottom: 16px; display: block; }
-    .snapshot-title { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .snapshot-list { display: grid; gap: 14px; margin: 0; }
-    .snapshot-row { display: grid; gap: 2px; }
-    .snapshot-row dt { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
-    .snapshot-row dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
-
-    /* Sections */
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
-    .section-kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 8px; }
-    .section-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.05rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin: 0; color: var(--ink); }
-    .section-desc { max-width: 54ch; color: var(--ink-secondary); font-size: 14.5px; margin: 0; }
-
-    /* Pillars */
-    .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-top: 8px; }
-    .pillar { padding-top: 18px; border-top: 2px solid var(--border-strong); }
-    .pillar-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 10px; display: block; }
-    .pillar h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 8px; }
-    .pillar p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.6; }
-
-    /* Timeline */
-    .timeline { display: grid; gap: 24px; }
-    .role-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px 28px; box-shadow: var(--shadow-sm); }
-    .role-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .role-title { font-size: 18.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
-    .role-company { font-size: 15px; font-weight: 600; color: var(--accent); margin: 2px 0 0; }
-    .role-meta { text-align: right; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
-    .role-bullets { margin: 0; padding-left: 18px; color: var(--ink-secondary); display: grid; gap: 8px; font-size: 14.5px; }
-    .role-bullets li::marker { color: var(--accent); }
-
-    /* Accordion */
-    .additional-toggle-wrap { margin-top: 22px; }
-    .toggle-btn {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 15px 20px; background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 14.5px; font-weight: 600;
-      color: var(--ink); cursor: pointer; text-align: left; transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .toggle-icon { font-family: var(--font-mono); font-size: 16px; line-height: 1; transition: transform 0.2s ease; }
-    .toggle-btn[aria-expanded="true"] .toggle-icon { transform: rotate(45deg); }
-    .additional-panel { margin-top: 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 6px 24px; }
-    .additional-panel[hidden] { display: none; }
-    .compact-role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-    .compact-role:last-of-type { border-bottom: none; }
-    .compact-role-title { font-weight: 600; font-size: 14.5px; }
-    .compact-role-company { font-size: 13.5px; color: var(--ink-secondary); }
-    .compact-role-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted); }
-    .compact-role-bullets { flex-basis: 100%; margin-top: 4px; font-size: 13.5px; }
-    .additional-note { font-size: 13.5px; color: var(--ink-muted); padding: 12px 0 14px; margin: 0; border-top: 1px solid var(--border); }
-
-    /* Projects */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .filter-btn {
-      padding: 7px 14px; font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
-      color: var(--ink-secondary); background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
-    }
-    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .project-card {
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .project-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .project-card[hidden] { display: none; }
-    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .project-domain { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-    .project-org { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
-    .project-card h3 { font-size: 17.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
-    .project-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); line-height: 1.6; flex-grow: 1; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .tag { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 8px; border-radius: 4px; background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
-
-    /* Live Sample Demos / QA Labs (Phase 2 Ready) */
-    .labs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .lab-card {
-      background: var(--bg-elevated); border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
-      padding: 22px 24px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .lab-card.live { border-style: solid; border-color: var(--border); box-shadow: var(--shadow-sm); }
-    .lab-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .lab-badge {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px;
-      background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border);
-    }
-    .lab-badge.is-live { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
-    .lab-card h3 { font-size: 16.5px; font-weight: 700; margin: 0; letter-spacing: -0.015em; }
-    .lab-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); flex-grow: 1; }
-    .lab-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted); }
-    .lab-links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .lab-links a { font-weight: 600; font-size: 13px; }
-    .labs-note { margin-top: 18px; font-size: 13px; color: var(--ink-muted); }
-
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .skill-group { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; }
-    .skill-group h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 14px; }
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: var(--radius-sm); background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
-    .chip-primary { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
-
-    /* Credentials */
-    .credentials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-    .cred-panel { display: grid; gap: 24px; align-content: start; }
-    .cred-block h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .cred-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-    .cred-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
-    .cred-item strong { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
-    .cred-item span { display: block; font-size: 13.5px; color: var(--ink-secondary); }
-    .cred-item .cred-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
-    .lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .lang-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; }
-    .lang-item strong { display: block; font-size: 14.5px; }
-    .lang-item span { font-size: 13px; color: var(--ink-muted); }
-
-    /* Contact */
-    .contact-card {
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 36px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px;
-      align-items: center; box-shadow: var(--shadow-sm);
-    }
-    .contact-card h2 { font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 12px; }
-    .contact-card p { color: var(--ink-secondary); margin: 0; font-size: 15px; max-width: 50ch; }
-    .contact-actions { display: grid; gap: 12px; }
-    .contact-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: var(--radius-sm); background: var(--bg-subtle);
-      border: 1px solid var(--border); font-size: 14px;
-    }
-    .contact-row a, .contact-row .email-slot { font-weight: 600; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
-    .contact-row .email-slot.masked { color: var(--ink-muted); font-weight: 500; font-size: 13.5px; }
-    .contact-row a:hover { color: var(--accent); }
-    .contact-row > span:last-child { white-space: nowrap; flex-shrink: 0; }
-    .contact-btn-group { display: flex; gap: 6px; flex-shrink: 0; }
-    .contact-note { font-size: 12.5px; color: var(--ink-muted); margin: 2px 0 0; }
-
-    /* Footer */
-    .site-footer { padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted); }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: var(--ink); color: var(--bg-elevated); font-size: 13.5px; font-weight: 500;
-      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid, .credentials-grid, .contact-card { grid-template-columns: 1fr; }
-      .pillars, .projects-grid, .labs-grid, .skills-grid { grid-template-columns: 1fr; }
-      .role-meta { text-align: left; }
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
-        background: var(--bg-elevated); border-bottom: 1px solid var(--border);
-        padding: 16px 24px 20px; flex-direction: column; align-items: flex-start; gap: 14px;
-      }
-      .nav-links.open { display: flex; }
-      .menu-btn { display: grid; }
-      .header-cv-btn { display: none; }
-      .hero { padding: 44px 0 40px; }
-      section { padding: 48px 0; }
-      .contact-card { padding: 26px 22px; }
-      .lang-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .contact-row { flex-wrap: wrap; gap: 8px; }
-      .contact-row a, .contact-row .email-slot { font-size: 13.5px; }
-    }
-
-    @media print {
-      .site-header, .filter-bar, .hero-actions, .contact-btn-group, .toggle-btn, .toast { display: none !important; }
-      .additional-panel { display: block !important; }
-      body { background: #ffffff !important; color: #141a21 !important; font-size: 11pt; }
-      section, .hero { padding: 18px 0 !important; border-bottom: 1px solid #d0d7de !important; break-inside: avoid; }
-      .role-card, .project-card, .lab-card, .skill-group, .cred-item, .snapshot, .contact-card { box-shadow: none !important; break-inside: avoid; }
-    }
-  </style>
+  <!-- Modular ES Entry Point -->
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-testid="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" data-testid="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <noscript>
+    <div class="noscript-banner" data-testid="noscript-banner">
+      JavaScript is disabled. Core profile details are shown on GitHub Pages when JavaScript is enabled — or connect directly via
+      <a href="https://www.linkedin.com/in/jalajsadhu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </div>
+  </noscript>
+
+  <header class="site-header" data-testid="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Jalaj Sadhu Home">
+      <a href="#top" class="brand" data-testid="brand-link" aria-label="Jalaj Sadhu Home">
         <span class="brand-mark" aria-hidden="true">JS</span>
         <span>Jalaj Sadhu</span>
       </a>
 
-      <nav aria-label="Primary">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#expertise">Focus</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#credentials">Education &amp; Training</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <nav aria-label="Primary" data-testid="primary-nav">
+        <ul class="nav-links" id="nav-links" data-testid="nav-links">
+          <li><a href="#expertise" data-testid="nav-link-expertise">Focus</a></li>
+          <li><a href="#experience" data-testid="nav-link-experience">Experience</a></li>
+          <li><a href="#projects" data-testid="nav-link-projects">Projects</a></li>
+          <li><a href="#skills" data-testid="nav-link-skills">Skills</a></li>
+          <li><a href="#credentials" data-testid="nav-link-credentials">Education &amp; Training</a></li>
+          <li><a href="#contact" data-testid="nav-link-contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <button class="icon-btn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Toggle light/dark theme">
           <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-cv-btn" href="#contact">Request Full CV</a>
+        <a class="btn btn-primary btn-sm header-cv-btn" data-testid="header-request-cv" href="#contact">Request Full CV</a>
 
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <button class="icon-btn menu-btn" id="menu-toggle" data-testid="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-testid="main-content">
     <!-- Hero -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-testid="hero-section">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Software Quality &amp; Test Automation</p>
-          <h1>Jalaj Sadhu</h1>
-          <p class="hero-role">QA Automation Engineer &middot; C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tricentis Tosca &middot; API Testing</p>
-          <p class="hero-lead">
+          <p class="eyebrow" data-testid="hero-eyebrow">Software Quality &amp; Test Automation</p>
+          <h1 data-testid="hero-name">Jalaj Sadhu</h1>
+          <p class="hero-role" data-testid="hero-role">QA Automation Engineer &middot; C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tricentis Tosca &middot; API Testing</p>
+          <p class="hero-lead" data-testid="hero-summary">
             I am a QA Automation Engineer with <strong>5+ years of combined experience</strong> in software testing and quality assurance across medical devices, embedded systems, IoT platforms, web and mobile applications, and gaming.
             My experience includes designing and executing test scenarios, functional and regression testing, API validation, defect investigation, and automation using <strong>Tricentis Tosca, FlaUI, Playwright and Postman</strong>.
             I am strengthening my automation development skills with <strong>C#, .NET and NUnit</strong>, with a focus on building maintainable, reusable test automation solutions.
@@ -404,61 +89,52 @@
           </p>
 
           <div class="hero-actions">
-            <!--
-              PRIVACY-SAFE DEFAULT:
-              Rather than hosting a public CV PDF containing your phone number or address,
-              this button scrolls recruiters to your protected Contact section to request your full CV.
-              If you later create a REDACTED web CV (no phone/DOB/address) named Jalaj_Sadhu_CV_Public.pdf,
-              you may switch this href to "Jalaj_Sadhu_CV_Public.pdf" and add the `download` attribute.
-            -->
-            <a class="btn btn-primary" href="#contact">
+            <a class="btn btn-primary" data-testid="hero-request-cv" href="#contact">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               Request Full CV
             </a>
-            <a class="btn btn-secondary" href="#projects">Explore Projects</a>
-            <button class="btn btn-ghost" type="button" onclick="window.print()">Print Profile</button>
+            <a class="btn btn-secondary" data-testid="hero-explore-projects" href="#projects">Explore Projects</a>
+            <button class="btn btn-ghost" id="print-profile" data-testid="hero-print-profile" type="button">Print Profile</button>
           </div>
 
           <div class="hero-meta-links">
-            <span>
+            <span data-testid="hero-location">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               India (IST &middot; UTC+5:30)
             </span>
-            <a href="https://www.linkedin.com/in/jalajsadhu/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="hero-linkedin-link" target="_blank" rel="noopener noreferrer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
               LinkedIn
             </a>
-            <span>
+            <span data-testid="hero-privacy-badge">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               Privacy-Protected Contact
             </span>
           </div>
         </div>
 
-        <aside class="snapshot" aria-label="Profile Snapshot">
-          <!-- Optional headshot for traditional German/EU applications: add photo.jpg and uncomment below -->
-          <!-- <img src="photo.jpg" alt="Portrait of Jalaj Sadhu" class="profile-photo" /> -->
+        <aside class="snapshot" data-testid="profile-snapshot" aria-label="Profile Snapshot">
           <h2 class="snapshot-title">Profile at a Glance</h2>
           <dl class="snapshot-list">
             <div class="snapshot-row">
               <dt>QA Experience</dt>
-              <dd>5+ Years (Automation &amp; Manual Validation)</dd>
+              <dd data-testid="snapshot-experience">5+ Years (Automation &amp; Manual Validation)</dd>
             </div>
             <div class="snapshot-row">
               <dt>Core Automation Tools</dt>
-              <dd>Tricentis Tosca &middot; FlaUI &middot; Playwright &middot; Postman</dd>
+              <dd data-testid="snapshot-tools">C# &middot; FlaUI &middot; NUnit &middot; Playwright &middot; Tosca</dd>
             </div>
             <div class="snapshot-row">
               <dt>Education</dt>
-              <dd>B.Sc. Computer Engineering &mdash; Vistula University, Warsaw (EU)</dd>
+              <dd data-testid="snapshot-education">B.Sc. Computer Engineering &mdash; Vistula University, Warsaw (EU)</dd>
             </div>
             <div class="snapshot-row">
               <dt>International Background</dt>
-              <dd>India &middot; Poland &middot; United Kingdom</dd>
+              <dd data-testid="snapshot-international">India &middot; Poland &middot; United Kingdom</dd>
             </div>
             <div class="snapshot-row">
               <dt>Availability</dt>
-              <dd>Full-Time &middot; On-site, Hybrid &amp; Remote</dd>
+              <dd data-testid="snapshot-availability">Full-Time &middot; On-site, Hybrid &amp; Remote</dd>
             </div>
           </dl>
         </aside>
@@ -466,7 +142,7 @@
     </section>
 
     <!-- Core Focus Areas -->
-    <section id="expertise">
+    <section id="expertise" data-testid="expertise-section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -479,7 +155,7 @@
         </div>
 
         <div class="pillars">
-          <article class="pillar">
+          <article class="pillar" data-testid="focus-pillar-01">
             <span class="pillar-num">01</span>
             <h3>Test Automation &amp; API QA</h3>
             <p>
@@ -487,7 +163,7 @@
             </p>
           </article>
 
-          <article class="pillar">
+          <article class="pillar" data-testid="focus-pillar-02">
             <span class="pillar-num">02</span>
             <h3>Medical Device Validation</h3>
             <p>
@@ -495,7 +171,7 @@
             </p>
           </article>
 
-          <article class="pillar">
+          <article class="pillar" data-testid="focus-pillar-03">
             <span class="pillar-num">03</span>
             <h3>Embedded Firmware &amp; IoT</h3>
             <p>
@@ -506,136 +182,27 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience">
+    <!-- Experience (Interactive View Switcher) -->
+    <section id="experience" data-testid="experience-section">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="section-kicker">Career History</p>
             <h2>Professional Experience</h2>
           </div>
-          <p class="section-desc">
-            Focused on QA automation, system validation, and Agile collaboration across global product teams.
-          </p>
-        </div>
 
-        <div class="timeline">
-          <article class="role-card">
-            <div class="role-header">
-              <div>
-                <h3 class="role-title">QA Automation Engineer</h3>
-                <p class="role-company">eInfochips (An Arrow Company)</p>
-              </div>
-              <div class="role-meta">
-                <div>Jun 2024 &ndash; Present</div>
-                <div>India</div>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Collaborated with colleagues and managers to design, develop, enhance and maintain desktop automation frameworks using <strong>FlaUI, C# and NUnit</strong>.</li>
-              <li>Collaborated on the development and enhancement of web automation frameworks using <strong>Playwright and TypeScript</strong>.</li>
-              <li>Extensively used both automation frameworks across project activities to develop, maintain and execute reusable automated test scripts.</li>
-              <li>Designed and executed functional, regression, integration and system test scenarios for medical imaging software and embedded platforms.</li>
-              <li>Validated medical imaging workflows, including image acquisition, processing, analysis, <strong>DICOM</strong> interoperability and <strong>FORUM/EMR</strong> integration.</li>
-              <li>Performed performance, memory, stress, cybersecurity and data integrity testing for medical software systems.</li>
-              <li>Executed firmware and system validation on Android and Linux-based embedded platforms, covering cameras, sensors, USB, PCIe, Ethernet, Wi-Fi and storage interfaces.</li>
-              <li>Validated IoT firmware, backend services and dashboards, including <strong>MQTT</strong> communication and <strong>Azure IoT Hub</strong> integration.</li>
-              <li>Performed REST API testing using <strong>Postman</strong>, along with web, Smart TV, cross-browser and cross-platform testing.</li>
-              <li>Investigated defects, analysed logs, maintained test documentation and tracked execution activities using <strong>Azure DevOps</strong> and <strong>Jira</strong>.</li>
-            </ul>
-          </article>
-
-          <article class="role-card">
-            <div class="role-header">
-              <div>
-                <h3 class="role-title">QA Game Tester</h3>
-                <p class="role-company">Testronic</p>
-              </div>
-              <div class="role-meta">
-                <div>Apr 2019 &ndash; Aug 2021</div>
-                <div>Warsaw, Poland</div>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Performed functional, regression, smoke, integration and exploratory testing for AAA console, PC and mobile gaming applications.</li>
-              <li>Tested games across Xbox, PlayStation, Nintendo Switch, Windows, Android and iOS platforms.</li>
-              <li>Created and executed structured test plans and test cases covering gameplay mechanics, user interfaces, multiplayer functionality and compatibility.</li>
-              <li>Identified, reproduced, documented and verified software defects using <strong>Jira</strong> and <strong>TestRail</strong>.</li>
-              <li>Collected crash reports, debug logs and supporting evidence to assist development teams with defect investigation.</li>
-              <li>Supported build verification and release testing, tracking builds through <strong>Jenkins</strong>.</li>
-              <li>Collaborated with developers, designers and QA teams in Agile environments and assisted with onboarding and mentoring new testers.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="additional-toggle-wrap">
-          <button class="toggle-btn" id="additional-toggle" type="button" aria-expanded="false" aria-controls="additional-panel">
-            <span>Earlier &amp; International Operations Experience (UK, Poland, India)</span>
-            <span class="toggle-icon" aria-hidden="true">+</span>
-          </button>
-
-          <div class="additional-panel" id="additional-panel" hidden>
-            <div class="compact-role">
-              <div>
-                <div class="compact-role-title">Shift Manager</div>
-                <div class="compact-role-company">McDonald&rsquo;s UK &mdash; United Kingdom</div>
-              </div>
-              <div class="compact-role-date">Dec 2021 &ndash; 2023</div>
-              <ul class="role-bullets compact-role-bullets">
-                <li>Coordinated daily restaurant operations and supervised team activities during assigned shifts.</li>
-                <li>Trained and guided team members on operational procedures, service standards and workplace practices.</li>
-                <li>Managed shift responsibilities, resolved operational issues and maintained service quality.</li>
-                <li>Supported team performance, task allocation and efficient daily operations.</li>
-              </ul>
-            </div>
-            <div class="compact-role">
-              <div>
-                <div class="compact-role-title">Barista Maestro</div>
-                <div class="compact-role-company">Costa Coffee &mdash; United Kingdom</div>
-              </div>
-              <div class="compact-role-date">May 2022 &ndash; Dec 2022</div>
-              <ul class="role-bullets compact-role-bullets">
-                <li>Supported daily store operations, team coordination and customer service activities.</li>
-                <li>Trained colleagues on operational procedures, product standards and service quality.</li>
-                <li>Assisted with shift management, workflow coordination and resolution of day-to-day operational issues.</li>
-              </ul>
-            </div>
-            <div class="compact-role">
-              <div>
-                <div class="compact-role-title">Crew Instructor</div>
-                <div class="compact-role-company">McDonald&rsquo;s Poland &mdash; Poland</div>
-              </div>
-              <div class="compact-role-date">Apr 2018 &ndash; May 2019</div>
-              <ul class="role-bullets compact-role-bullets">
-                <li>Trained and coached new employees on operational procedures and service standards.</li>
-                <li>Supported team onboarding, performance and daily operational activities.</li>
-                <li>Monitored work quality and helped maintain consistent customer service standards.</li>
-              </ul>
-            </div>
-            <div class="compact-role">
-              <div>
-                <div class="compact-role-title">Customer Service Representative</div>
-                <div class="compact-role-company">Aegis Limited &mdash; India</div>
-              </div>
-              <div class="compact-role-date">May 2017 &ndash; Aug 2017</div>
-            </div>
-            <div class="compact-role">
-              <div>
-                <div class="compact-role-title">Production &amp; Design Engineer</div>
-                <div class="compact-role-company">Omicron Engineering &amp; Design Services &mdash; India</div>
-              </div>
-              <div class="compact-role-date">Apr 2016 &ndash; Apr 2017</div>
-            </div>
-            <p class="additional-note">
-              Highlights transferable leadership including shift supervision, team onboarding &amp; training, operational quality standards, customer communication, product testing, and CAD-based design.
-            </p>
+          <div class="segmented-control" role="group" aria-label="Experience view mode" data-testid="experience-view-toggle">
+            <button class="seg-btn" id="exp-view-qa" data-testid="exp-view-qa" type="button" aria-pressed="true">QA &amp; Technical</button>
+            <button class="seg-btn" id="exp-view-all" data-testid="exp-view-all" type="button" aria-pressed="false">Full History (7)</button>
           </div>
         </div>
+
+        <div class="timeline" id="experience-list" data-testid="experience-list" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Selected Projects (NDA-Safe Commercial Summary) -->
-    <section id="projects">
+    <!-- Projects (Searchable, Filterable & Case-Study Modal) -->
+    <section id="projects" data-testid="projects-section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -643,153 +210,35 @@
             <h2>Selected Systems &amp; Products Tested</h2>
           </div>
           <p class="section-desc">
-            NDA-safe summaries spanning regulated medical devices, Edge AI hardware, IoT telemetry, streaming media, and global gaming.
+            NDA-safe summaries. Click any project card to inspect testing scope, validation outcomes, and tooling.
           </p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All (7)</button>
-          <button class="filter-btn" type="button" data-filter="medical-embedded" role="tab" aria-selected="false">Medical &amp; Embedded</button>
-          <button class="filter-btn" type="button" data-filter="iot" role="tab" aria-selected="false">IoT</button>
-          <button class="filter-btn" type="button" data-filter="web-tv" role="tab" aria-selected="false">Web &amp; TV</button>
-          <button class="filter-btn" type="button" data-filter="gaming" role="tab" aria-selected="false">Gaming</button>
+        <div class="projects-toolbar">
+          <div class="filter-bar" id="project-filters" data-testid="project-filters" role="tablist" aria-label="Filter projects by domain"></div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label for="project-search" class="sr-only">Search projects by keyword or tool</label>
+            <input class="search-input" id="project-search" data-testid="project-search-input" type="search" placeholder="Search tool, domain, or keyword..." autocomplete="off" />
+            <button class="search-clear" id="project-search-clear" data-testid="project-search-clear" type="button" hidden aria-label="Clear search">&times;</button>
+          </div>
         </div>
 
-        <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-category="medical-embedded">
-            <div class="project-top">
-              <span class="project-domain">Medical Devices</span>
-              <span class="project-org">eInfochips</span>
-            </div>
-            <h3>Medical Imaging</h3>
-            <p>
-              Performed software quality assurance across multiple medical imaging devices and project workstreams. Executed functional, regression, integration and system testing covering image acquisition, processing, analysis, DICOM interoperability and FORUM/EMR integration. Conducted performance, memory, stress, cybersecurity and data integrity testing. Collaborated with colleagues and managers on desktop automation framework development using FlaUI, C# and NUnit, and web automation framework development using Playwright and TypeScript. Extensively used these frameworks to develop, maintain and execute reusable automated test scripts, alongside Tricentis Tosca.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Medical Imaging</span>
-              <span class="tag">Tricentis Tosca</span>
-              <span class="tag">FlaUI</span>
-              <span class="tag">C#</span>
-              <span class="tag">NUnit</span>
-              <span class="tag">Playwright</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">DICOM</span>
-              <span class="tag">FORUM/EMR</span>
-              <span class="tag">Azure DevOps</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="medical-embedded">
-            <div class="project-top">
-              <span class="project-domain">Embedded Systems</span>
-              <span class="project-org">eInfochips</span>
-            </div>
-            <h3>System-on-Module (SoM) Edge AI Dev Kit</h3>
-            <p>
-              Performed firmware and system validation on Android and Linux-based development platforms. Tested camera, sensor, USB, PCIe, Ethernet, Wi-Fi and storage interfaces. Used command-line tools for debugging, log collection and defect investigation across embedded hardware and software components.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Android</span>
-              <span class="tag">Linux CLI</span>
-              <span class="tag">Firmware</span>
-              <span class="tag">Edge AI</span>
-              <span class="tag">I/O Interfaces</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="iot">
-            <div class="project-top">
-              <span class="project-domain">IoT Platform</span>
-              <span class="project-org">eInfochips</span>
-            </div>
-            <h3>Wi-Fi Asset Tracking IoT Solution</h3>
-            <p>
-              Performed end-to-end testing of IoT firmware, backend services and web dashboards. Validated sensor data from GPS, IMU, temperature and humidity sensors, MQTT communication, Azure IoT Hub integration, real-time telemetry and data exports across supported operating systems.
-            </p>
-            <div class="project-tags">
-              <span class="tag">MQTT</span>
-              <span class="tag">Azure IoT Hub</span>
-              <span class="tag">I2C / Sensors</span>
-              <span class="tag">Telemetry</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web-tv">
-            <div class="project-top">
-              <span class="project-domain">Web &amp; Smart TV</span>
-              <span class="project-org">eInfochips</span>
-            </div>
-            <h3>Live TV Streaming Application (US Market)</h3>
-            <p>
-              Tested live TV streaming applications across Smart TV, iOS, Android, Roku and Amazon Fire platforms. Performed functional, REST API and cross-platform testing, including playback validation, regional geo-fencing checks, defect investigation and compatibility testing.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Postman</span>
-              <span class="tag">Geo-fencing</span>
-              <span class="tag">Smart TV</span>
-              <span class="tag">iOS / Android</span>
-              <span class="tag">Jira</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web-tv">
-            <div class="project-top">
-              <span class="project-domain">Web Platform</span>
-              <span class="project-org">eInfochips</span>
-            </div>
-            <h3>Real Estate Listings Web Platform (US)</h3>
-            <p>
-              Designed and executed functional and UI test cases based on project requirements. Performed cross-browser testing, maintained test documentation, managed defects in Jira and collaborated with developers to investigate frontend and integration issues within an Agile environment.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Functional QA</span>
-              <span class="tag">Cross-browser</span>
-              <span class="tag">Jira</span>
-              <span class="tag">Scrum</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="gaming">
-            <div class="project-top">
-              <span class="project-domain">AAA Console &amp; PC</span>
-              <span class="project-org">Testronic</span>
-            </div>
-            <h3>Ubisoft &mdash; Skull and Bones</h3>
-            <p>
-              Performed functional, regression, compatibility and exploratory testing for a AAA console and PC gaming title across Xbox, PlayStation and Windows. Tested gameplay functionality, executed structured test cases, documented defects, supported crash-log collection and contributed to build verification activities.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Xbox</span>
-              <span class="tag">PS5</span>
-              <span class="tag">Windows</span>
-              <span class="tag">TestRail</span>
-              <span class="tag">GDK</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="gaming">
-            <div class="project-top">
-              <span class="project-domain">Mobile MMO</span>
-              <span class="project-org">Testronic</span>
-            </div>
-            <h3>Machine Zone &mdash; Live MMO Titles</h3>
-            <p>
-              Executed functional, UI, exploratory and ad-hoc testing for mobile multiplayer games on Android and iOS. Supported live build verification, investigated defects, monitored builds through Jenkins and collaborated with development teams to maintain release quality.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Android</span>
-              <span class="tag">iOS</span>
-              <span class="tag">Jenkins</span>
-              <span class="tag">Multiplayer QA</span>
-              <span class="tag">Jira</span>
-            </div>
-          </article>
+        <div class="results-bar" aria-live="polite">
+          <span id="project-results-count" data-testid="project-results-count">Showing 7 of 7 projects</span>
+          <span class="active-skill-pill" id="active-skill-wrap" data-testid="active-skill-pill" hidden>
+            <span id="active-skill-label" data-testid="active-skill-label"></span>
+            <button id="active-skill-clear" data-testid="active-skill-clear" type="button" aria-label="Clear skill filter">&times;</button>
+          </span>
         </div>
+
+        <div class="projects-grid" id="projects-grid" data-testid="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Technical Skills -->
-    <section id="skills">
+    <!-- Interactive Skills Matrix -->
+    <section id="skills" data-testid="skills-section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -797,97 +246,22 @@
             <h2>Skills &amp; Tooling</h2>
           </div>
           <p class="section-desc">
-            A balanced toolkit spanning test automation, regulated validation, embedded debugging, and full-stack web fundamentals.
+            A balanced toolkit spanning test automation, regulated validation, embedded debugging, and web fundamentals.
           </p>
         </div>
 
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>Automation &amp; API Testing</h3>
-            <div class="skill-chips">
-              <span class="chip chip-primary">Tricentis Tosca</span>
-              <span class="chip chip-primary">FlaUI</span>
-              <span class="chip chip-primary">Playwright</span>
-              <span class="chip chip-primary">Postman</span>
-              <span class="chip">REST APIs</span>
-              <span class="chip">JSON / XML</span>
-              <span class="chip">Selenium</span>
-              <span class="chip">Jest</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Medical, Embedded &amp; IoT</h3>
-            <div class="skill-chips">
-              <span class="chip chip-primary">Medical Imaging</span>
-              <span class="chip chip-primary">DICOM</span>
-              <span class="chip">FORUM / EMR</span>
-              <span class="chip">Android &amp; Linux CLI</span>
-              <span class="chip">Firmware Testing</span>
-              <span class="chip">SoC / SoM Kits</span>
-              <span class="chip">MQTT</span>
-              <span class="chip">I2C / Sensors</span>
-              <span class="chip">Azure IoT Hub</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Testing Disciplines</h3>
-            <div class="skill-chips">
-              <span class="chip">Functional</span>
-              <span class="chip">Regression</span>
-              <span class="chip">Integration</span>
-              <span class="chip">Smoke &amp; Exploratory</span>
-              <span class="chip">System &amp; UI</span>
-              <span class="chip">Compatibility</span>
-              <span class="chip">Performance &amp; Stress</span>
-              <span class="chip">Memory</span>
-              <span class="chip">Cybersecurity</span>
-              <span class="chip">Data Integrity</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>DevOps, QA &amp; Tracking Tools</h3>
-            <div class="skill-chips">
-              <span class="chip chip-primary">Azure DevOps</span>
-              <span class="chip chip-primary">Jira</span>
-              <span class="chip">TestRail</span>
-              <span class="chip">Confluence</span>
-              <span class="chip">Mantis</span>
-              <span class="chip">Git / GitHub</span>
-              <span class="chip">SVN</span>
-              <span class="chip">Jenkins</span>
-              <span class="chip">Agile / Scrum</span>
-              <span class="chip">SDLC / STLC</span>
-            </div>
-          </div>
-
-          <div class="skill-group" style="grid-column: 1 / -1;">
-            <h3>Programming, Web &amp; Cloud Familiarity</h3>
-            <div class="skill-chips">
-              <span class="chip">Python</span>
-              <span class="chip">Java</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">C#</span>
-              <span class="chip">SQL</span>
-              <span class="chip">HTML &amp; CSS</span>
-              <span class="chip">AWS</span>
-              <span class="chip">Microsoft Azure</span>
-              <span class="chip">Google Cloud</span>
-            </div>
-          </div>
-        </div>
+        <p class="skills-hint">Tip: Click any skill showing a number to filter matching projects above.</p>
+        <div class="skills-grid" id="skills-grid" data-testid="skills-grid"></div>
       </div>
     </section>
 
-    <!-- Education, Certifications, Awards & Languages -->
-    <section id="credentials">
+    <!-- Education & Professional Training -->
+    <section id="credentials" data-testid="education-section">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="section-kicker">Academic &amp; Career Background</p>
-            <h2>Education &amp; Professional Training</h2>
+            <h2 data-testid="education-heading">Education &amp; Professional Training</h2>
           </div>
           <p class="section-desc">
             European Computer Engineering degree combined with professional QA automation training, certifications, awards, and languages.
@@ -898,79 +272,32 @@
           <div class="cred-panel">
             <div class="cred-block">
               <h3>Education</h3>
-              <ul class="cred-list">
-                <li class="cred-item">
-                  <strong>B.Sc. in Computer Engineering</strong>
-                  <span>Vistula University, Warsaw, Poland &middot; Specialization: Web Technologies Engineering</span>
-                  <span class="cred-date">2017 &ndash; 2021 &middot; Final Grade: 4 / 5</span>
-                </li>
-                <li class="cred-item">
-                  <strong>Full Stack Web Developer Master&rsquo;s Program</strong>
-                  <span>Edureka (Completed)</span>
-                </li>
-                <li class="cred-item">
-                  <strong>Advanced Diploma in Computer Application</strong>
-                  <span>Sai Computer Education, India</span>
-                  <span class="cred-date">2012 &ndash; 2013 &middot; First Class</span>
-                </li>
-              </ul>
+              <ul class="cred-list" id="education-list" data-testid="education-list"></ul>
             </div>
 
             <div class="cred-block">
               <h3>Awards &amp; Recognition</h3>
-              <ul class="cred-list">
-                <li class="cred-item">
-                  <strong>eI Rocks for the Year 2025</strong>
-                  <span>Annual Performance Award &mdash; eInfochips (An Arrow Company)</span>
-                </li>
-                <li class="cred-item">
-                  <strong>We Care Award</strong>
-                  <span>Employee Appreciation &amp; Recognition</span>
-                </li>
-              </ul>
+              <ul class="cred-list" id="award-list" data-testid="award-list"></ul>
             </div>
           </div>
 
           <div class="cred-panel">
             <div class="cred-block">
               <h3>Certifications &amp; Training</h3>
-              <ul class="cred-list">
-                <li class="cred-item">
-                  <strong>ISTQB Certified Tester Foundation Level (CTFL)</strong>
-                  <span>Software Testing &amp; Quality Assurance Standard</span>
-                </li>
-                <li class="cred-item">
-                  <strong>Tricentis Tosca Automation Specialist</strong>
-                  <span>Model-based Test Automation Certification</span>
-                </li>
-                <li class="cred-item">
-                  <strong>Architecting on AWS (Training Certificate)</strong>
-                  <span>Amazon Web Services &middot; Warsaw, Poland</span>
-                  <span class="cred-date">2019</span>
-                </li>
-                <li class="cred-item">
-                  <strong>Python Certification Training Course</strong>
-                  <span>Programming &amp; Scripting Foundations</span>
-                </li>
-              </ul>
+              <ul class="cred-list" id="cert-list" data-testid="cert-list"></ul>
             </div>
 
             <div class="cred-block">
               <h3>Languages</h3>
-              <div class="lang-grid">
-                <div class="lang-item"><strong>English</strong><span>Professional Working Proficiency</span></div>
-                <div class="lang-item"><strong>German</strong><span>Currently Learning</span></div>
-                <div class="lang-item"><strong>Hindi</strong><span>Fluent</span></div>
-                <div class="lang-item"><strong>Gujarati</strong><span>Native</span></div>
-              </div>
+              <div class="lang-grid" id="language-grid" data-testid="language-grid"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact (Scraper-Resistant Email Reveal) -->
-    <section id="contact">
+    <!-- Contact -->
+    <section id="contact" data-testid="contact-section">
       <div class="container">
         <div class="contact-card">
           <div>
@@ -982,20 +309,23 @@
           </div>
 
           <div class="contact-actions">
-            <div class="contact-row">
-              <span id="email-display" class="email-slot masked">Hidden from automated scrapers</span>
+            <div class="contact-row" data-testid="contact-email-row">
+              <span id="email-display" data-testid="contact-email-display" class="email-slot masked">Hidden from automated scrapers</span>
               <div class="contact-btn-group">
-                <button class="btn btn-primary btn-sm" type="button" id="reveal-email">Show Email</button>
-                <button class="btn btn-secondary btn-sm" type="button" id="copy-email" hidden>Copy</button>
+                <button class="btn btn-primary btn-sm" type="button" id="reveal-email" data-testid="contact-reveal-email">Show Email</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="copy-email" data-testid="contact-copy-email" hidden>Copy</button>
               </div>
             </div>
-            <div class="contact-row">
-              <a href="https://www.linkedin.com/in/jalajsadhu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/jalajsadhu</a>
-              <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/jalajsadhu/" target="_blank" rel="noopener noreferrer">Open</a>
+            <div class="contact-row" data-testid="contact-linkedin-row">
+              <a href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-linkedin-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/jalajsadhu</a>
+              <div class="contact-btn-group">
+                <button class="btn btn-secondary btn-sm" type="button" id="copy-linkedin" data-testid="contact-copy-linkedin">Copy</button>
+                <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/jalajsadhu/" data-testid="contact-open-linkedin" target="_blank" rel="noopener noreferrer">Open</a>
+              </div>
             </div>
-            <div class="contact-row">
-              <span>India (On-site, Hybrid &amp; Remote)</span>
-              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">IST (UTC+5:30)</span>
+            <div class="contact-row" data-testid="contact-location-row">
+              <span data-testid="contact-location">India (On-site, Hybrid &amp; Remote)</span>
+              <span class="contact-meta-badge" data-testid="contact-timezone">IST (UTC+5:30)</span>
             </div>
             <p class="contact-note">
               Full CV, phone number, and references are shared directly upon recruiter request.
@@ -1006,161 +336,87 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-testid="site-footer">
     <div class="container footer-inner">
-      <span>&copy; <span id="year">2027</span> Jalaj Sadhu</span>
-      <span>GDPR-friendly static site &mdash; zero cookies, zero external requests, zero tracking scripts.</span>
+      <span data-testid="footer-copyright">&copy; <span id="year" data-testid="footer-year">2027</span> Jalaj Sadhu</span>
+      <div class="footer-links">
+        <span>Zero cookies &middot; Zero trackers &middot; Zero external requests</span>
+        <button type="button" class="link-btn" id="open-privacy" data-testid="footer-privacy-btn">Privacy Notice</button>
+      </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="project-modal" data-testid="project-modal-backdrop" hidden>
+    <div class="modal-panel" data-testid="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="project-domain" id="modal-domain" data-testid="project-modal-domain"></span>
+          <h2 id="modal-title" data-testid="project-modal-title"></h2>
+        </div>
+        <button class="icon-btn" id="modal-close" data-testid="project-modal-close" type="button" aria-label="Close project details">&times;</button>
+      </div>
 
-  <script>
-    (function () {
-      const yearEl = document.getElementById("year");
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      <div class="modal-section">
+        <h3>Overview</h3>
+        <p id="modal-context" data-testid="project-modal-context"></p>
+      </div>
 
-      // Theme toggle (local browser preference only; never leaves device)
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const moonIcon = document.getElementById("theme-icon-moon");
-      const sunIcon = document.getElementById("theme-icon-sun");
+      <div class="modal-section">
+        <h3>Testing Scope</h3>
+        <ul class="modal-bullets" id="modal-scope" data-testid="project-modal-scope"></ul>
+      </div>
 
-      function applyTheme(theme) {
-        if (theme === "dark") {
-          root.setAttribute("data-theme", "dark");
-          moonIcon.hidden = true;
-          sunIcon.hidden = false;
-        } else {
-          root.removeAttribute("data-theme");
-          moonIcon.hidden = false;
-          sunIcon.hidden = true;
-        }
-      }
+      <div class="modal-section">
+        <h3>Impact &amp; Outcomes</h3>
+        <ul class="modal-bullets" id="modal-outcomes" data-testid="project-modal-outcomes"></ul>
+      </div>
 
-      try {
-        if (localStorage.getItem("profile-theme") === "dark") applyTheme("dark");
-      } catch (_) {}
+      <div class="modal-section">
+        <h3>Tools &amp; Technologies</h3>
+        <div class="project-tags" id="modal-tags" data-testid="project-modal-tags"></div>
+      </div>
 
-      themeBtn.addEventListener("click", () => {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
-        try { localStorage.setItem("profile-theme", next); } catch (_) {}
-      });
+      <div class="modal-footer">
+        <span class="contact-note">NDA-safe summary &mdash; no proprietary data disclosed.</span>
+        <button class="btn btn-primary btn-sm" id="modal-done" data-testid="project-modal-done" type="button">Close</button>
+      </div>
+    </div>
+  </div>
 
-      // Mobile navigation menu
-      const menuBtn = document.getElementById("menu-toggle");
-      const navLinks = document.getElementById("nav-links");
-      menuBtn.addEventListener("click", () => {
-        const open = navLinks.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-      });
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
-      });
+  <!-- Privacy Notice Modal -->
+  <div class="modal-backdrop" id="privacy-modal" data-testid="privacy-modal-backdrop" hidden>
+    <div class="modal-panel" data-testid="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+      <div class="modal-header">
+        <div>
+          <span class="project-domain">GDPR &amp; Data Minimization</span>
+          <h2 id="privacy-title" data-testid="privacy-modal-title">Privacy Notice</h2>
+        </div>
+        <button class="icon-btn" id="privacy-close" data-testid="privacy-modal-close" type="button" aria-label="Close privacy notice">&times;</button>
+      </div>
 
-      // Additional employment accordion
-      const addToggle = document.getElementById("additional-toggle");
-      const addPanel = document.getElementById("additional-panel");
-      addToggle.addEventListener("click", () => {
-        const expanded = addToggle.getAttribute("aria-expanded") === "true";
-        addToggle.setAttribute("aria-expanded", String(!expanded));
-        addPanel.hidden = expanded;
-      });
+      <div class="modal-section">
+        <h3>Zero Tracking &amp; Zero Cookies</h3>
+        <p>This website sets no tracking cookies, loads no analytics scripts, and makes zero calls to third-party font or CDN servers. Your IP address is never shared with external marketing or font providers.</p>
+      </div>
 
-      // Project filter
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const projectCards = document.querySelectorAll(".project-card");
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-filter");
-          filterButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-          projectCards.forEach((card) => {
-            card.hidden = !(target === "all" || card.getAttribute("data-category") === target);
-          });
-        });
-      });
+      <div class="modal-section">
+        <h3>Local Browser Preference Only</h3>
+        <p>The light/dark theme toggle stores only a single preference key (<code>profile-theme</code>) inside your own browser&rsquo;s <code>localStorage</code>. It never leaves your device.</p>
+      </div>
 
-      // Toast helper
-      const toast = document.getElementById("toast");
-      let toastTimer;
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-      }
+      <div class="modal-section">
+        <h3>Protected Contact &amp; Strict CSP</h3>
+        <p>Email is assembled only on click to deter automated scrapers. A strict Content Security Policy blocks unexpected external connections and inline scripts. Hosted statically on GitHub Pages.</p>
+      </div>
 
-      // Click-to-reveal email (keeps plaintext email & mailto: out of static HTML / scrapers)
-      // Tip: Replace these encoded segments with a dedicated job-search email alias when ready!
-      function getContactAddress() {
-        const userCodes = [106, 97, 108, 97, 106, 115, 97, 100, 104, 117];
-        const domainCodes = [103, 109, 97, 105, 108, 46, 99, 111, 109];
-        const u = String.fromCharCode(...userCodes);
-        const d = String.fromCharCode(...domainCodes);
-        return u + String.fromCharCode(64) + d;
-      }
+      <div class="modal-footer">
+        <span class="contact-note">Designed in alignment with EU GDPR minimization principles.</span>
+        <button class="btn btn-primary btn-sm" id="privacy-done" data-testid="privacy-modal-done" type="button">Close</button>
+      </div>
+    </div>
+  </div>
 
-      const emailDisplay = document.getElementById("email-display");
-      const revealBtn = document.getElementById("reveal-email");
-      const copyBtn = document.getElementById("copy-email");
-      let revealedEmail = "";
-
-      revealBtn.addEventListener("click", () => {
-        revealedEmail = getContactAddress();
-        const link = document.createElement("a");
-        link.href = "mai" + "lto:" + revealedEmail + "?subject=" + encodeURIComponent("QA Automation Opportunity / CV Request");
-        link.textContent = revealedEmail;
-        emailDisplay.textContent = "";
-        emailDisplay.classList.remove("masked");
-        emailDisplay.appendChild(link);
-        revealBtn.hidden = true;
-        copyBtn.hidden = false;
-        showToast("Email revealed — click to message or copy");
-      });
-
-      copyBtn.addEventListener("click", async () => {
-        if (!revealedEmail) revealedEmail = getContactAddress();
-        try {
-          await navigator.clipboard.writeText(revealedEmail);
-        } catch (_) {
-          const ta = document.createElement("textarea");
-          ta.value = revealedEmail;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        showToast("Email copied to clipboard");
-      });
-
-      // Active section scroll spy
-      const sections = document.querySelectorAll("main section[id]");
-      const navItems = document.querySelectorAll(".nav-links a");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const id = entry.target.getAttribute("id");
-                navItems.forEach((a) => {
-                  a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-                });
-              }
-            });
-          },
-          { rootMargin: "-35% 0px -55% 0px" }
-        );
-        sections.forEach((s) => observer.observe(s));
-      }
-    })();
-  </script>
+  <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
