@@ -24,7 +24,7 @@ Recommended locator priority: **ARIA role / accessible label â†’ `data-testid` â
 | :--- | :--- |
 | Hero section / Name / Role | `hero-section`, `hero-name`, `hero-role`, `hero-summary` |
 | Actions | `hero-request-cv`, `hero-explore-projects`, `hero-print-profile` |
-| Snapshot card | `profile-snapshot`, `snapshot-experience`, `snapshot-tools`, `snapshot-education`, `snapshot-international`, `snapshot-availability` |
+| Snapshot card | `profile-snapshot`, `profile-photo`, `snapshot-experience`, `snapshot-tools`, `snapshot-education`, `snapshot-international`, `snapshot-availability` |
 
 ### Experience (`#experience`)
 | Element | `data-testid` |
@@ -65,7 +65,7 @@ Project IDs: `medical-imaging`, `som-devkit`, `iot-asset-tracking`, `live-tv`, `
 | Element | `data-testid` |
 | :--- | :--- |
 | Heading | `education-heading` |
-| Education item | `education-item-0`, `education-item-1`, `education-item-2` |
+| Education item | `education-item-0`, `education-item-1` |
 | Coursework toggle & panel | `coursework-toggle-0`, `coursework-panel-0`, `coursework-tag-0` |
 | Certifications & awards | `cert-item-<index>`, `award-item-<index>` |
 | Language items | `language-item-english`, `language-item-german`, `language-item-hindi`, `language-item-gujarati` |

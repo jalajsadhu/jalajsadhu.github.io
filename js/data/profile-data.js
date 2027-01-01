@@ -436,7 +436,7 @@ export const AWARDS = [
 ];
 
 export const LANGUAGES = [
-  { name: "English", level: "Professional Working Proficiency" },
+  { name: "English", level: "Full Professional Proficiency (C1)" },
   { name: "German", level: "Currently Learning" },
   { name: "Hindi", level: "Fluent" },
   { name: "Gujarati", level: "Native" },
