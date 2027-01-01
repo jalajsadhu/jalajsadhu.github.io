@@ -75,11 +75,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-h) + 20px);
-      [hidden] { display: none !important; }
     }
 
     body {
@@ -116,8 +116,8 @@
     .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
     .brand-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; }
-    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
-    .nav-links a { color: var(--ink-secondary); font-size: 14px; font-weight: 500; transition: color 0.15s ease; }
+    .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--ink-secondary); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .header-actions { display: flex; align-items: center; gap: 10px; }
 
@@ -366,9 +366,8 @@
           <li><a href="#expertise">Focus</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#labs">Live Samples</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#credentials">Education &amp; Training</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -415,7 +414,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               Request Full CV
             </a>
-            <a class="btn btn-secondary" href="#labs">View QA Samples</a>
+            <a class="btn btn-secondary" href="#projects">Explore Projects</a>
             <button class="btn btn-ghost" type="button" onclick="window.print()">Print Profile</button>
           </div>
 
@@ -760,97 +759,6 @@
       </div>
     </section>
 
-    <!-- Phase 2: Live Interactive QA Samples & Demos -->
-    <section id="labs">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Interactive Showcase &middot; Next Chapter</p>
-            <h2>Live QA Samples &amp; Demo Labs</h2>
-          </div>
-          <p class="section-desc">
-            Self-contained public demos built with 100% synthetic data so hiring managers and engineers can experience my test automation approach firsthand.
-          </p>
-        </div>
-
-        <div class="labs-grid">
-          <!--
-            TO PUBLISH A DEMO:
-            1. Add class "live" to <article class="lab-card live">
-            2. Change badge to: <span class="lab-badge is-live">Live Demo</span>
-            3. Replace the lab-footer text with real links:
-               <div class="lab-links">
-                 <a href="https://YOUR-USER.github.io/demo-name/" target="_blank" rel="noopener noreferrer">Open Live Demo &rarr;</a>
-                 <a href="https://github.com/YOUR-USER/demo-name" target="_blank" rel="noopener noreferrer">Source / Report</a>
-               </div>
-          -->
-          <article class="lab-card">
-            <div class="lab-top">
-              <span class="lab-badge">Planned Sample</span>
-              <span class="tag">Playwright</span>
-            </div>
-            <h3>E2E Web Automation &amp; HTML Report</h3>
-            <p>
-              Automated cross-browser Playwright test suite against a public demo app, publishing pass/fail trends, screenshots, and traces via a static HTML report.
-            </p>
-            <div class="lab-footer">
-              <span>Live demo link will appear here</span>
-              <span>Synthetic data only</span>
-            </div>
-          </article>
-
-          <article class="lab-card">
-            <div class="lab-top">
-              <span class="lab-badge">Planned Sample</span>
-              <span class="tag">Postman / API</span>
-            </div>
-            <h3>REST API Contract &amp; Schema Lab</h3>
-            <p>
-              Collection of positive, negative, and boundary API assertions with automated CI test runs and an interactive Newman HTML report against a mock API.
-            </p>
-            <div class="lab-footer">
-              <span>Live demo link will appear here</span>
-              <span>Mock public API</span>
-            </div>
-          </article>
-
-          <article class="lab-card">
-            <div class="lab-top">
-              <span class="lab-badge">Planned Sample</span>
-              <span class="tag">IoT / MQTT</span>
-            </div>
-            <h3>Interactive IoT Telemetry Validator</h3>
-            <p>
-              Browser-based simulator letting recruiters inject valid or malformed GPS, IMU, and sensor JSON payloads and watch real-time validation rules catch anomalies.
-            </p>
-            <div class="lab-footer">
-              <span>Live demo link will appear here</span>
-              <span>Simulated payloads</span>
-            </div>
-          </article>
-
-          <article class="lab-card">
-            <div class="lab-top">
-              <span class="lab-badge">Planned Sample</span>
-              <span class="tag">Medical QA</span>
-            </div>
-            <h3>DICOM / Workflow QA Checklist Tool</h3>
-            <p>
-              Interactive medical-software verification matrix illustrating traceability, boundary checks, interoperability validation, and defect-severity triage concepts.
-            </p>
-            <div class="lab-footer">
-              <span>Live demo link will appear here</span>
-              <span>No real patient data</span>
-            </div>
-          </article>
-        </div>
-
-        <p class="labs-note">
-          All future sample projects use strictly synthetic or public mock datasets &mdash; never employer code, credentials, client details, or real patient records.
-        </p>
-      </div>
-    </section>
-
     <!-- Technical Skills -->
     <section id="skills">
       <div class="container">
@@ -949,11 +857,11 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Qualifications</p>
-            <h2>Education, Certifications &amp; Languages</h2>
+            <p class="section-kicker">Academic &amp; Career Background</p>
+            <h2>Education &amp; Professional Training</h2>
           </div>
           <p class="section-desc">
-            European Computer Engineering degree combined with specialized QA automation certifications and multilingual proficiency.
+            European Computer Engineering degree combined with professional QA automation training, certifications, awards, and languages.
           </p>
         </div>
 
