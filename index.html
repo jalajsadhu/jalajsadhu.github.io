@@ -65,40 +65,6 @@
           <span class="kbd-hint">Ctrl K</span>
         </button>
 
-        <div class="appearance-wrap">
-          <button class="icon-btn" id="appearance-toggle" data-testid="appearance-toggle" type="button" aria-expanded="false" aria-controls="appearance-popover" aria-label="Customize theme and colors" title="Themes &amp; colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          </button>
-
-          <div class="appearance-popover" id="appearance-popover" data-testid="appearance-popover" role="dialog" aria-label="Theme and color settings" hidden>
-            <div class="popover-group">
-              <span class="popover-label">Surface Theme</span>
-              <div class="mode-pills" role="group" aria-label="Surface theme">
-                <button type="button" class="mode-pill" data-theme-choice="light" data-testid="theme-mode-light" aria-pressed="true">Light</button>
-                <button type="button" class="mode-pill" data-theme-choice="sepia" data-testid="theme-mode-sepia" aria-pressed="false">Sepia</button>
-                <button type="button" class="mode-pill" data-theme-choice="dark" data-testid="theme-mode-dark" aria-pressed="false">Dark</button>
-              </div>
-            </div>
-
-            <div class="popover-group">
-              <span class="popover-label">Accent Color</span>
-              <div class="swatch-row" role="group" aria-label="Accent color">
-                <button type="button" class="swatch-btn" data-accent-choice="petrol" data-testid="accent-swatch-petrol" aria-pressed="true" aria-label="Nordic Petrol" title="Nordic Petrol"><span class="swatch-dot petrol"></span></button>
-                <button type="button" class="swatch-btn" data-accent-choice="forest" data-testid="accent-swatch-forest" aria-pressed="false" aria-label="Forest Sage" title="Forest Sage"><span class="swatch-dot forest"></span></button>
-                <button type="button" class="swatch-btn" data-accent-choice="cobalt" data-testid="accent-swatch-cobalt" aria-pressed="false" aria-label="Steel Cobalt" title="Steel Cobalt"><span class="swatch-dot cobalt"></span></button>
-                <button type="button" class="swatch-btn" data-accent-choice="terracotta" data-testid="accent-swatch-terracotta" aria-pressed="false" aria-label="Terracotta" title="Terracotta"><span class="swatch-dot terracotta"></span></button>
-                <button type="button" class="swatch-btn" data-accent-choice="slate" data-testid="accent-swatch-slate" aria-pressed="false" aria-label="Graphite Slate" title="Graphite Slate"><span class="swatch-dot slate"></span></button>
-              </div>
-              <p class="popover-caption" id="accent-caption" data-testid="accent-caption">Light &middot; Nordic Petrol</p>
-            </div>
-          </div>
-        </div>
-
-        <button class="icon-btn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Quick Light / Dark toggle">
-          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-
         <a class="btn btn-primary btn-sm header-cv-btn" data-testid="header-request-cv" href="#contact">Request Full CV</a>
 
         <button class="icon-btn menu-btn" id="menu-toggle" data-testid="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
@@ -109,8 +75,8 @@
   </header>
 
   <main id="main" data-testid="main-content">
-    <!-- Hero -->
-    <section class="hero" id="top" data-testid="hero-section">
+    <!-- Hero (Nordic Petrol) -->
+    <section class="hero theme-petrol" id="top" data-testid="hero-section">
       <div class="container">
         <div class="hero-grid">
           <div>
@@ -192,30 +158,30 @@
           </aside>
         </div>
 
-        <!-- Interactive Quick-Jump Metrics Strip -->
+        <!-- Colorful Quick-Jump Metrics Strip -->
         <div class="hero-stats" data-testid="hero-stats" aria-label="Career highlights">
-          <button type="button" class="stat-card" data-stat-action="experience" data-testid="stat-experience">
+          <button type="button" class="stat-card" data-tone="cobalt" data-stat-action="experience" data-testid="stat-experience">
             <span class="stat-value">5+ Years</span>
-            <span class="stat-label">QA &amp; Automation Experience &rarr;</span>
+            <span class="stat-label">QA &amp; Automation &rarr;</span>
           </button>
-          <button type="button" class="stat-card" data-stat-action="projects" data-testid="stat-projects">
+          <button type="button" class="stat-card" data-tone="forest" data-stat-action="projects" data-testid="stat-projects">
             <span class="stat-value">7 Systems</span>
             <span class="stat-label">Case Studies &rarr;</span>
           </button>
-          <button type="button" class="stat-card" data-stat-action="skills" data-testid="stat-skills">
+          <button type="button" class="stat-card" data-tone="terracotta" data-stat-action="skills" data-testid="stat-skills">
             <span class="stat-value">40+ Skills</span>
             <span class="stat-label">Filter by Tooling &rarr;</span>
           </button>
-          <button type="button" class="stat-card" data-stat-action="countries" data-testid="stat-countries">
+          <button type="button" class="stat-card" data-tone="slate" data-stat-action="countries" data-testid="stat-countries">
             <span class="stat-value">3 Countries</span>
-            <span class="stat-label">View Full History (7) &rarr;</span>
+            <span class="stat-label">Full History (7) &rarr;</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Core Focus Areas -->
-    <section id="expertise" data-testid="expertise-section" data-reveal>
+    <!-- Core Focus Areas (Multi-Accent Pillars) -->
+    <section id="expertise" class="theme-petrol" data-testid="expertise-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -228,7 +194,7 @@
         </div>
 
         <div class="pillars">
-          <article class="pillar" data-testid="focus-pillar-01">
+          <article class="pillar" data-tone="petrol" data-testid="focus-pillar-01">
             <span class="pillar-num">01</span>
             <h3>Test Automation &amp; API QA</h3>
             <p>
@@ -236,7 +202,7 @@
             </p>
           </article>
 
-          <article class="pillar" data-testid="focus-pillar-02">
+          <article class="pillar" data-tone="cobalt" data-testid="focus-pillar-02">
             <span class="pillar-num">02</span>
             <h3>Medical Device Validation</h3>
             <p>
@@ -244,7 +210,7 @@
             </p>
           </article>
 
-          <article class="pillar" data-testid="focus-pillar-03">
+          <article class="pillar" data-tone="forest" data-testid="focus-pillar-03">
             <span class="pillar-num">03</span>
             <h3>Embedded Firmware &amp; IoT</h3>
             <p>
@@ -255,8 +221,8 @@
       </div>
     </section>
 
-    <!-- Experience (Interactive View Switcher) -->
-    <section id="experience" data-testid="experience-section" data-reveal>
+    <!-- Experience (Steel Cobalt) -->
+    <section id="experience" class="theme-cobalt" data-testid="experience-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -274,8 +240,8 @@
       </div>
     </section>
 
-    <!-- Projects (Searchable, Filterable & Case-Study Modal) -->
-    <section id="projects" data-testid="projects-section" data-reveal>
+    <!-- Projects (Forest Sage) -->
+    <section id="projects" class="theme-forest" data-testid="projects-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -310,8 +276,8 @@
       </div>
     </section>
 
-    <!-- Interactive Skills Matrix -->
-    <section id="skills" data-testid="skills-section" data-reveal>
+    <!-- Interactive Skills Matrix (Terracotta) -->
+    <section id="skills" class="theme-terracotta" data-testid="skills-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -328,8 +294,8 @@
       </div>
     </section>
 
-    <!-- Education & Professional Training -->
-    <section id="credentials" data-testid="education-section" data-reveal>
+    <!-- Education & Professional Training (Graphite Slate) -->
+    <section id="credentials" class="theme-slate" data-testid="education-section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
@@ -369,8 +335,8 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" data-testid="contact-section" data-reveal>
+    <!-- Contact (Nordic Petrol) -->
+    <section id="contact" class="theme-petrol" data-testid="contact-section" data-reveal>
       <div class="container">
         <div class="contact-card">
           <div>
@@ -410,11 +376,31 @@
   </main>
 
   <footer class="site-footer" data-testid="site-footer">
-    <div class="container footer-inner">
-      <span data-testid="footer-copyright">&copy; <span id="year" data-testid="footer-year">2027</span> Jalaj Sadhu</span>
-      <div class="footer-links">
-        <span>Zero cookies &middot; Zero trackers &middot; Zero external requests</span>
-        <button type="button" class="link-btn" id="open-privacy" data-testid="footer-privacy-btn">Privacy Notice</button>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-copy">
+          <span class="footer-copyright" data-testid="footer-copyright">&copy; <span id="year" data-testid="footer-year">2027</span> Jalaj Sadhu. All rights reserved.</span>
+          <span>Zero cookies &middot; Zero trackers &middot; Zero external requests</span>
+        </div>
+
+        <div class="footer-theme-control" data-testid="footer-theme-control">
+          <span class="footer-theme-label">Theme</span>
+          <div class="footer-theme-pills" role="group" aria-label="Color theme mode">
+            <button type="button" class="footer-theme-btn" data-theme-choice="system" data-testid="theme-mode-system" aria-pressed="true">System</button>
+            <button type="button" class="footer-theme-btn" data-theme-choice="light" data-testid="theme-mode-light" aria-pressed="false">Light</button>
+            <button type="button" class="footer-theme-btn" data-theme-choice="dark" data-testid="theme-mode-dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer" data-testid="footer-privacy-disclaimer">
+          <strong>Privacy &amp; Usage Disclaimer:</strong> All information and personal details presented on this website are private and intended solely for recruitment and professional evaluation. Do not copy, scrape, redistribute, or use this content without prior written permission from Jalaj Sadhu.
+        </p>
+
+        <div class="footer-links">
+          <button type="button" class="link-btn" id="open-privacy" data-testid="footer-privacy-btn">Privacy Notice</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -424,9 +410,9 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <!-- Project Case-Study Modal (with Prev/Next & Copy Summary) -->
+  <!-- Project Case-Study Modal (Forest Sage accent) -->
   <div class="modal-backdrop" id="project-modal" data-testid="project-modal-backdrop" hidden>
-    <div class="modal-panel" data-testid="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel theme-forest" data-testid="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <div>
           <span class="project-domain" id="modal-domain" data-testid="project-modal-domain"></span>
@@ -471,8 +457,8 @@
     <div class="modal-panel cmd-panel" data-testid="command-modal" role="dialog" aria-modal="true" aria-label="Quick Jump command palette">
       <div class="cmd-search-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <label for="command-input" class="sr-only">Search sections, projects, themes, or actions</label>
-        <input class="cmd-input" id="command-input" data-testid="command-input" type="text" placeholder="Jump to section, project, theme, or color..." autocomplete="off" />
+        <label for="command-input" class="sr-only">Search sections, projects, or actions</label>
+        <input class="cmd-input" id="command-input" data-testid="command-input" type="text" placeholder="Jump to section, project, or theme..." autocomplete="off" />
         <button class="icon-btn" id="command-close" data-testid="command-close" type="button" aria-label="Close Quick Jump">&times;</button>
       </div>
       <ul class="cmd-list" id="command-list" data-testid="command-list"></ul>
@@ -513,18 +499,18 @@
       </div>
 
       <div class="modal-section">
+        <h3>Private Information &amp; Copyright</h3>
+        <p>&copy; Jalaj Sadhu. All information, project summaries, and personal details on this website are private and shared solely for recruitment and professional evaluation. Reproduction, scraping, redistribution, or any other use without prior written permission is strictly prohibited.</p>
+      </div>
+
+      <div class="modal-section">
         <h3>Zero Tracking &amp; Zero Cookies</h3>
         <p>This website sets no tracking cookies, loads no analytics scripts, and makes zero calls to third-party font or CDN servers. Your IP address is never shared with external marketing or font providers.</p>
       </div>
 
       <div class="modal-section">
-        <h3>Local Browser Preferences Only</h3>
-        <p>Theme and accent color selections store only two preference keys (<code>profile-theme</code> and <code>profile-accent</code>) inside your own browser&rsquo;s <code>localStorage</code>. They never leave your device.</p>
-      </div>
-
-      <div class="modal-section">
-        <h3>Protected Contact &amp; Strict CSP</h3>
-        <p>Email is assembled only on click to deter automated scrapers. A strict Content Security Policy blocks unexpected external connections and inline scripts. Hosted statically on GitHub Pages.</p>
+        <h3>System-Default Theme Only</h3>
+        <p>Light and dark appearance follows your device&rsquo;s system preference by default. If you manually select Light or Dark in the footer, only a single preference key (<code>profile-theme</code>) is saved locally in your browser.</p>
       </div>
 
       <div class="modal-footer">

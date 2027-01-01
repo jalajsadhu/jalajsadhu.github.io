@@ -1,33 +1,20 @@
 /**
- * Multi-theme & accent palette controller:
- * - 3 Surface Modes: light, sepia, dark
- * - 5 Accent Palettes: petrol, forest, cobalt, terracotta, slate
- * - Keeps #theme-toggle for quick 1-click Light <-> Dark switching (backward compatible)
- * - Popover menu for full surface + color customization (Esc & outside-click close)
- * - Local browser storage only (zero cookies, zero network calls)
+ * System-default Light / Dark theme controller (placed in the footer).
+ * - Defaults to "system" and tracks OS prefers-color-scheme changes live.
+ * - Explicit "light" or "dark" overrides are stored in localStorage only (zero cookies).
+ * - No user-facing color/accent pickers; each section uses its own built-in palette.
  */
 
 import { showToast } from "./toast.js";
 
 const THEME_KEY = "profile-theme";
-const ACCENT_KEY = "profile-accent";
+const VALID_MODES = new Set(["system", "light", "dark"]);
 
-export const SURFACE_MODES = [
+export const THEME_MODES = [
+  { id: "system", label: "System" },
   { id: "light", label: "Light" },
-  { id: "sepia", label: "Sepia" },
   { id: "dark", label: "Dark" },
 ];
-
-export const ACCENT_PALETTES = [
-  { id: "petrol", label: "Nordic Petrol" },
-  { id: "forest", label: "Forest Sage" },
-  { id: "cobalt", label: "Steel Cobalt" },
-  { id: "terracotta", label: "Terracotta" },
-  { id: "slate", label: "Graphite Slate" },
-];
-
-const VALID_MODES = new Set(SURFACE_MODES.map((m) => m.id));
-const VALID_ACCENTS = new Set(ACCENT_PALETTES.map((a) => a.id));
 
 function readStorage(key) {
   try {
@@ -39,136 +26,68 @@ function readStorage(key) {
 
 function writeStorage(key, value) {
   try {
-    window.localStorage.setItem(key, value);
+    if (value === null) {
+      window.localStorage.removeItem(key);
+    } else {
+      window.localStorage.setItem(key, value);
+    }
   } catch {
-    // Ignore storage restrictions in strict privacy modes.
+    // Ignore storage errors in strict privacy browsing modes.
   }
 }
 
 export function initTheme() {
-  const quickBtn = document.getElementById("theme-toggle");
-  const moonIcon = document.getElementById("theme-icon-moon");
-  const sunIcon = document.getElementById("theme-icon-sun");
-  const appearanceBtn = document.getElementById("appearance-toggle");
-  const popover = document.getElementById("appearance-popover");
-  const accentCaption = document.getElementById("accent-caption");
-  const modeButtons = document.querySelectorAll("[data-theme-choice]");
-  const swatchButtons = document.querySelectorAll("[data-accent-choice]");
+  const buttons = document.querySelectorAll("[data-theme-choice]");
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const savedMode = readStorage(THEME_KEY);
-  const savedAccent = readStorage(ACCENT_KEY);
+  const saved = readStorage(THEME_KEY);
+  let mode = VALID_MODES.has(saved) ? saved : "system";
 
-  let currentMode = VALID_MODES.has(savedMode) ? savedMode : prefersDark ? "dark" : "light";
-  let currentAccent = VALID_ACCENTS.has(savedAccent) ? savedAccent : "petrol";
-
-  function syncUI() {
-    const root = document.documentElement;
-    if (currentMode === "light") {
-      root.removeAttribute("data-theme");
+  function applyEffectiveTheme() {
+    const resolved = mode === "system" ? (media && media.matches ? "dark" : "light") : mode;
+    if (resolved === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
     } else {
-      root.setAttribute("data-theme", currentMode);
+      document.documentElement.removeAttribute("data-theme");
     }
 
-    if (currentAccent === "petrol") {
-      root.removeAttribute("data-accent");
-    } else {
-      root.setAttribute("data-accent", currentAccent);
-    }
-
-    const isDark = currentMode === "dark";
-    if (moonIcon && sunIcon && quickBtn) {
-      moonIcon.hidden = isDark;
-      sunIcon.hidden = !isDark;
-      quickBtn.setAttribute("aria-pressed", String(isDark));
-      quickBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-    }
-
-    modeButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === currentMode));
+    buttons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === mode));
     });
-
-    swatchButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.accentChoice === currentAccent));
-    });
-
-    if (accentCaption) {
-      const palette = ACCENT_PALETTES.find((a) => a.id === currentAccent);
-      const mode = SURFACE_MODES.find((m) => m.id === currentMode);
-      accentCaption.textContent = `${mode ? mode.label : "Light"} · ${palette ? palette.label : "Nordic Petrol"}`;
-    }
   }
 
-  function setMode(mode, announce = false) {
-    if (!VALID_MODES.has(mode)) return;
-    currentMode = mode;
-    writeStorage(THEME_KEY, mode);
-    syncUI();
+  function setMode(nextMode, announce = false) {
+    if (!VALID_MODES.has(nextMode)) return;
+    mode = nextMode;
+    // Removing storage on "system" keeps default behavior cleanly tied to the OS.
+    writeStorage(THEME_KEY, nextMode === "system" ? null : nextMode);
+    applyEffectiveTheme();
+
     if (announce) {
-      const label = SURFACE_MODES.find((m) => m.id === mode)?.label || mode;
-      showToast(`Theme switched to ${label}`);
+      const label = nextMode === "system" ? "System default" : nextMode === "dark" ? "Dark" : "Light";
+      showToast(`Theme set to ${label}`);
     }
   }
 
-  function setAccent(accent, announce = false) {
-    if (!VALID_ACCENTS.has(accent)) return;
-    currentAccent = accent;
-    writeStorage(ACCENT_KEY, accent);
-    syncUI();
-    if (announce) {
-      const label = ACCENT_PALETTES.find((a) => a.id === accent)?.label || accent;
-      showToast(`Accent color set to ${label}`);
+  applyEffectiveTheme();
+
+  if (media) {
+    const onSystemChange = () => {
+      if (mode === "system") applyEffectiveTheme();
+    };
+    if (typeof media.addEventListener === "function") {
+      media.addEventListener("change", onSystemChange);
+    } else if (typeof media.addListener === "function") {
+      media.addListener(onSystemChange);
     }
   }
 
-  function setPopoverOpen(open) {
-    if (!popover || !appearanceBtn) return;
-    popover.hidden = !open;
-    appearanceBtn.setAttribute("aria-expanded", String(open));
-  }
-
-  syncUI();
-
-  if (quickBtn) {
-    quickBtn.addEventListener("click", () => {
-      const next = currentMode === "dark" ? "light" : "dark";
-      setMode(next, true);
-    });
-  }
-
-  if (appearanceBtn && popover) {
-    appearanceBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      setPopoverOpen(popover.hidden);
-    });
-
-    popover.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-
-    document.addEventListener("click", () => {
-      if (!popover.hidden) setPopoverOpen(false);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !popover.hidden) {
-        setPopoverOpen(false);
-        appearanceBtn.focus();
-      }
-    });
-  }
-
-  modeButtons.forEach((btn) => {
+  buttons.forEach((btn) => {
     btn.addEventListener("click", () => setMode(btn.dataset.themeChoice, true));
-  });
-
-  swatchButtons.forEach((btn) => {
-    btn.addEventListener("click", () => setAccent(btn.dataset.accentChoice, true));
   });
 
   return {
     setMode,
-    setAccent,
-    getState: () => ({ mode: currentMode, accent: currentAccent }),
+    getMode: () => mode,
   };
 }

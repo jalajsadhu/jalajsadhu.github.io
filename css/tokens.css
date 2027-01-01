@@ -1,32 +1,64 @@
 /* ==========================================================================
-   Design Tokens — 3 Surface Modes (Light, Sepia, Dark) × 5 Accent Palettes
-   WCAG-oriented contrast pairs with zero external font/CDN dependencies.
+   Design Tokens — System-Default Light/Dark + Multi-Color Section System
+   All 5 curated palettes are applied across sections automatically so every
+   section has its own cohesive accent color without user color pickers.
    ========================================================================== */
 
 :root {
-  /* Default Surface Mode: Light (Warm Alabaster) */
-  --bg: #f6f7f5;
+  /* Light Mode Surfaces */
+  --bg: #f7f8f6;
   --bg-elevated: #ffffff;
   --bg-subtle: #edf0f2;
   --ink: #141a21;
-  --ink-secondary: #414e5d;
-  --ink-muted: #5f6f80;
-  --border: #dde2e7;
-  --border-strong: #c4cdd7;
+  --ink-secondary: #3f4c5b;
+  --ink-muted: #5d6c7d;
+  --border: #dce1e6;
+  --border-strong: #c2cbd5;
 
-  /* Default Accent: Nordic Petrol */
+  /* Global Default Accent: Nordic Petrol */
   --accent: #0f5c6e;
   --accent-hover: #0a4654;
-  --accent-soft: #e6f1f4;
+  --accent-soft: #e5f1f4;
   --accent-ring: rgba(15, 92, 110, 0.28);
   --accent-ink: #ffffff;
+
+  /* Per-Section Palette Tokens (Light Mode — WCAG-oriented contrast) */
+  --petrol: #0f5c6e;
+  --petrol-hover: #0a4654;
+  --petrol-soft: #e4f1f4;
+  --petrol-tint: #f2f7f8;
+  --petrol-ink: #ffffff;
+
+  --cobalt: #1f4d7a;
+  --cobalt-hover: #163a5c;
+  --cobalt-soft: #e6eff8;
+  --cobalt-tint: #f2f6fb;
+  --cobalt-ink: #ffffff;
+
+  --forest: #1d6149;
+  --forest-hover: #144a37;
+  --forest-soft: #e4f2ec;
+  --forest-tint: #f2f8f5;
+  --forest-ink: #ffffff;
+
+  --terracotta: #9c4621;
+  --terracotta-hover: #7d3618;
+  --terracotta-soft: #f7eae3;
+  --terracotta-tint: #fbf5f2;
+  --terracotta-ink: #ffffff;
+
+  --slate: #2f3b47;
+  --slate-hover: #1f2831;
+  --slate-soft: #e8edf2;
+  --slate-tint: #f3f5f7;
+  --slate-ink: #ffffff;
 
   /* Semantic surfaces */
   --backdrop: rgba(15, 20, 25, 0.56);
 
   /* Elevation */
   --shadow-sm: 0 1px 2px rgba(20, 26, 33, 0.05);
-  --shadow-md: 0 12px 30px -18px rgba(20, 26, 33, 0.18);
+  --shadow-md: 0 12px 30px -18px rgba(20, 26, 33, 0.16);
   --shadow-lg: 0 24px 60px -24px rgba(20, 26, 33, 0.28);
 
   /* Radii */
@@ -51,114 +83,118 @@
 }
 
 /* --------------------------------------------------------------------------
-   Surface Mode: Sepia (Warm Editorial Parchment)
-   -------------------------------------------------------------------------- */
-html[data-theme="sepia"] {
-  --bg: #f5efe3;
-  --bg-elevated: #fcf9f2;
-  --bg-subtle: #ebe3d3;
-  --ink: #272119;
-  --ink-secondary: #51463a;
-  --ink-muted: #706253;
-  --border: #dfd5c2;
-  --border-strong: #c8bba4;
-  --backdrop: rgba(39, 33, 25, 0.56);
-  --shadow-sm: 0 1px 2px rgba(39, 33, 25, 0.06);
-  --shadow-md: 0 12px 30px -18px rgba(39, 33, 25, 0.2);
-  --shadow-lg: 0 24px 60px -24px rgba(39, 33, 25, 0.28);
-}
-
-/* --------------------------------------------------------------------------
-   Surface Mode: Dark (Deep Slate Charcoal)
+   Dark Mode Surfaces + Calibrated Section Palettes
    -------------------------------------------------------------------------- */
 html[data-theme="dark"] {
   --bg: #0f1419;
-  --bg-elevated: #161d24;
-  --bg-subtle: #1d2630;
+  --bg-elevated: #161e26;
+  --bg-subtle: #1d2732;
   --ink: #eef2f5;
   --ink-secondary: #bcc7d2;
   --ink-muted: #8b99a8;
   --border: #27323d;
   --border-strong: #394857;
+
+  --accent: #4fb3c8;
+  --accent-hover: #71c6d7;
+  --accent-soft: rgba(79, 179, 200, 0.15);
+  --accent-ring: rgba(79, 179, 200, 0.34);
+  --accent-ink: #0b1418;
+
+  --petrol: #4fb3c8;
+  --petrol-hover: #71c6d7;
+  --petrol-soft: rgba(79, 179, 200, 0.15);
+  --petrol-tint: #101920;
+  --petrol-ink: #0b1418;
+
+  --cobalt: #6aa9e9;
+  --cobalt-hover: #8cbef0;
+  --cobalt-soft: rgba(106, 169, 233, 0.15);
+  --cobalt-tint: #101722;
+  --cobalt-ink: #0a1420;
+
+  --forest: #58c79d;
+  --forest-hover: #7ad5b3;
+  --forest-soft: rgba(88, 199, 157, 0.15);
+  --forest-tint: #0f1b18;
+  --forest-ink: #0a1813;
+
+  --terracotta: #ea9468;
+  --terracotta-hover: #f1b08e;
+  --terracotta-soft: rgba(234, 148, 104, 0.15);
+  --terracotta-tint: #1c1614;
+  --terracotta-ink: #1d100a;
+
+  --slate: #b8c6d6;
+  --slate-hover: #d2dde8;
+  --slate-soft: rgba(184, 198, 214, 0.14);
+  --slate-tint: #14191f;
+  --slate-ink: #11161c;
+
   --backdrop: rgba(4, 7, 10, 0.72);
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 16px 36px -20px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
-
-  /* Default Dark Accent: Nordic Petrol */
-  --accent: #4fb3c8;
-  --accent-hover: #71c6d7;
-  --accent-soft: rgba(79, 179, 200, 0.14);
-  --accent-ring: rgba(79, 179, 200, 0.34);
-  --accent-ink: #0b1418;
 }
 
 /* --------------------------------------------------------------------------
-   Accent Palettes (Light & Sepia modes)
+   Automatic Per-Section Color Assignment
    -------------------------------------------------------------------------- */
-html[data-accent="forest"] {
-  --accent: #1d6149;
-  --accent-hover: #144a37;
-  --accent-soft: #e6f2ed;
-  --accent-ring: rgba(29, 97, 73, 0.28);
-  --accent-ink: #ffffff;
+.theme-petrol {
+  --accent: var(--petrol);
+  --accent-hover: var(--petrol-hover);
+  --accent-soft: var(--petrol-soft);
+  --accent-ink: var(--petrol-ink);
+  --section-bg: var(--petrol-tint);
 }
 
-html[data-accent="cobalt"] {
-  --accent: #1f4d7a;
-  --accent-hover: #163a5c;
-  --accent-soft: #e8f0f8;
-  --accent-ring: rgba(31, 77, 122, 0.28);
-  --accent-ink: #ffffff;
+.theme-cobalt {
+  --accent: var(--cobalt);
+  --accent-hover: var(--cobalt-hover);
+  --accent-soft: var(--cobalt-soft);
+  --accent-ink: var(--cobalt-ink);
+  --section-bg: var(--cobalt-tint);
 }
 
-html[data-accent="terracotta"] {
-  --accent: #9c4621;
-  --accent-hover: #7d3618;
-  --accent-soft: #f7eae4;
-  --accent-ring: rgba(156, 70, 33, 0.28);
-  --accent-ink: #ffffff;
+.theme-forest {
+  --accent: var(--forest);
+  --accent-hover: var(--forest-hover);
+  --accent-soft: var(--forest-soft);
+  --accent-ink: var(--forest-ink);
+  --section-bg: var(--forest-tint);
 }
 
-html[data-accent="slate"] {
-  --accent: #2f3b47;
-  --accent-hover: #1f2831;
-  --accent-soft: #e9edf1;
-  --accent-ring: rgba(47, 59, 71, 0.26);
-  --accent-ink: #ffffff;
+.theme-terracotta {
+  --accent: var(--terracotta);
+  --accent-hover: var(--terracotta-hover);
+  --accent-soft: var(--terracotta-soft);
+  --accent-ink: var(--terracotta-ink);
+  --section-bg: var(--terracotta-tint);
 }
 
-/* --------------------------------------------------------------------------
-   Accent Palettes (Dark mode calibrated for crisp legibility)
-   -------------------------------------------------------------------------- */
-html[data-theme="dark"][data-accent="forest"] {
-  --accent: #58c79d;
-  --accent-hover: #7ad5b3;
-  --accent-soft: rgba(88, 199, 157, 0.14);
-  --accent-ring: rgba(88, 199, 157, 0.34);
-  --accent-ink: #0a1813;
+.theme-slate {
+  --accent: var(--slate);
+  --accent-hover: var(--slate-hover);
+  --accent-soft: var(--slate-soft);
+  --accent-ink: var(--slate-ink);
+  --section-bg: var(--slate-tint);
 }
 
-html[data-theme="dark"][data-accent="cobalt"] {
-  --accent: #6aa9e9;
-  --accent-hover: #8cbef0;
-  --accent-soft: rgba(106, 169, 233, 0.15);
-  --accent-ring: rgba(106, 169, 233, 0.34);
-  --accent-ink: #0a1420;
+main section.theme-petrol,
+main section.theme-cobalt,
+main section.theme-forest,
+main section.theme-terracotta,
+main section.theme-slate {
+  background-color: var(--section-bg);
 }
 
-html[data-theme="dark"][data-accent="terracotta"] {
-  --accent: #ea9468;
-  --accent-hover: #f1b08e;
-  --accent-soft: rgba(234, 148, 104, 0.15);
-  --accent-ring: rgba(234, 148, 104, 0.34);
-  --accent-ink: #1d100a;
-}
+/* Individual colorful accent stripes for Hero Focus Pillars & Metrics */
+.pillar[data-tone="petrol"] { --accent: var(--petrol); --accent-soft: var(--petrol-soft); border-top-color: var(--petrol); }
+.pillar[data-tone="cobalt"] { --accent: var(--cobalt); --accent-soft: var(--cobalt-soft); border-top-color: var(--cobalt); }
+.pillar[data-tone="forest"] { --accent: var(--forest); --accent-soft: var(--forest-soft); border-top-color: var(--forest); }
 
-html[data-theme="dark"][data-accent="slate"] {
-  --accent: #b8c6d6;
-  --accent-hover: #d2dde8;
-  --accent-soft: rgba(184, 198, 214, 0.14);
-  --accent-ring: rgba(184, 198, 214, 0.32);
-  --accent-ink: #11161c;
-}
+.stat-card[data-tone="cobalt"] { --accent: var(--cobalt); --accent-soft: var(--cobalt-soft); }
+.stat-card[data-tone="forest"] { --accent: var(--forest); --accent-soft: var(--forest-soft); }
+.stat-card[data-tone="terracotta"] { --accent: var(--terracotta); --accent-soft: var(--terracotta-soft); }
+.stat-card[data-tone="slate"] { --accent: var(--slate); --accent-soft: var(--slate-soft); }

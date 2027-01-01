@@ -6,6 +6,7 @@
   .site-header,
   .scroll-progress,
   .hero-actions,
+  .hero-stats,
   .segmented-control,
   .projects-toolbar,
   .results-bar,
@@ -14,15 +15,16 @@
   .coursework-toggle,
   .contact-btn-group,
   .modal-backdrop,
-  .appearance-popover,
   .back-to-top,
   .cmd-trigger,
+  .footer-theme-control,
   .toast,
   .footer-links {
     display: none !important;
   }
 
-  body {
+  body,
+  main section {
     background: #ffffff !important;
     color: #141a21 !important;
     font-size: 10.5pt;

@@ -1,11 +1,11 @@
 /**
- * Quick Jump Command Palette (Ctrl+K / Cmd+K or header search button).
- * Lets recruiters jump to sections, open any project case study, switch
- * themes/accent colors, or trigger common actions with full keyboard support.
+ * Quick Jump Command Palette (Ctrl+K / Cmd+K or header Jump button).
+ * Jumps to sections, opens project case studies, switches System/Light/Dark theme,
+ * or triggers key actions with full keyboard navigation.
  */
 
 import { PROJECTS } from "../data/profile-data.js";
-import { SURFACE_MODES, ACCENT_PALETTES } from "./theme.js";
+import { THEME_MODES } from "./theme.js";
 
 function jumpTo(selector) {
   const el = document.querySelector(selector);
@@ -59,7 +59,7 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
       id: "action-privacy",
       group: "Action",
       label: "Open Privacy Notice",
-      keywords: "gdpr cookies security csp",
+      keywords: "gdpr cookies security csp private disclaimer",
       run: () => contactApi.openPrivacy(),
     },
 
@@ -74,20 +74,12 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
       },
     })),
 
-    ...SURFACE_MODES.map((mode) => ({
+    ...THEME_MODES.map((mode) => ({
       id: `theme-${mode.id}`,
       group: "Theme",
       label: `Switch Theme: ${mode.label}`,
-      keywords: `surface mode appearance ${mode.id}`,
+      keywords: `surface mode appearance dark light system ${mode.id}`,
       run: () => themeApi.setMode(mode.id, true),
-    })),
-
-    ...ACCENT_PALETTES.map((palette) => ({
-      id: `accent-${palette.id}`,
-      group: "Color",
-      label: `Accent Color: ${palette.label}`,
-      keywords: `palette color theme swatch ${palette.id}`,
-      run: () => themeApi.setAccent(palette.id, true),
     })),
   ];
 
@@ -115,9 +107,7 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
 
   function execute(cmd) {
     closePalette();
-    if (cmd && typeof cmd.run === "function") {
-      cmd.run();
-    }
+    if (cmd && typeof cmd.run === "function") cmd.run();
   }
 
   function render() {
@@ -126,7 +116,7 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
       const empty = document.createElement("li");
       empty.className = "cmd-empty";
       empty.dataset.testid = "command-empty";
-      empty.textContent = "No matching sections, projects, or themes found.";
+      empty.textContent = "No matching sections, projects, or actions found.";
       listEl.appendChild(empty);
       return;
     }
@@ -159,9 +149,7 @@ export function initCommandPalette({ themeApi, experienceApi, projectsApi, conta
     const items = listEl.querySelectorAll(".cmd-item");
     items.forEach((el, idx) => {
       el.classList.toggle("is-active", idx === activeIndex);
-      if (idx === activeIndex) {
-        el.scrollIntoView({ block: "nearest" });
-      }
+      if (idx === activeIndex) el.scrollIntoView({ block: "nearest" });
     });
   }
 

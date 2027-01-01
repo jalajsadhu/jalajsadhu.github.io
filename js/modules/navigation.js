@@ -65,7 +65,16 @@ export function initNavigation() {
     });
   }
 
-  // Active navigation highlight on scroll
+  // Active navigation highlight on scroll + color-matched progress bar
+  const SECTION_COLOR_VARS = {
+    top: "var(--petrol)",
+    expertise: "var(--petrol)",
+    experience: "var(--cobalt)",
+    projects: "var(--forest)",
+    skills: "var(--terracotta)",
+    credentials: "var(--slate)",
+    contact: "var(--petrol)",
+  };
   const sections = document.querySelectorAll("main section[id]");
   const navItems = document.querySelectorAll(".nav-links a");
   if ("IntersectionObserver" in window && sections.length && navItems.length) {
@@ -77,6 +86,9 @@ export function initNavigation() {
             navItems.forEach((link) => {
               link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
             });
+            if (progressBar && SECTION_COLOR_VARS[id]) {
+              progressBar.style.backgroundColor = SECTION_COLOR_VARS[id];
+            }
           }
         });
       },

@@ -115,12 +115,11 @@ test("core interactive flows work cleanly", async ({ page }) => {
 });
 ```
 
-### Themes, Accent Colors & New Interactive Controls
+### Footer Theme Switcher, Disclaimer & Interactive Controls
 | Element | `data-testid` |
 | :--- | :--- |
-| Appearance popover trigger & panel | `appearance-toggle`, `appearance-popover`, `accent-caption` |
-| Surface theme modes | `theme-mode-light`, `theme-mode-sepia`, `theme-mode-dark` |
-| Accent color swatches | `accent-swatch-petrol`, `accent-swatch-forest`, `accent-swatch-cobalt`, `accent-swatch-terracotta`, `accent-swatch-slate` |
+| Footer theme switcher | `footer-theme-control`, `theme-mode-system`, `theme-mode-light`, `theme-mode-dark` |
+| Copyright & privacy disclaimer | `footer-copyright`, `footer-year`, `footer-privacy-disclaimer`, `footer-privacy-btn` |
 | Quick Jump Command Palette | `command-trigger`, `command-modal-backdrop`, `command-modal`, `command-input`, `command-list`, `command-close`, `command-item-<id>`, `command-empty` |
 | Interactive Hero Metrics Strip | `hero-stats`, `stat-experience`, `stat-projects`, `stat-skills`, `stat-countries` |
 | Profile Photo Lightbox | `profile-photo-trigger`, `photo-modal-backdrop`, `photo-modal`, `photo-modal-close`, `photo-modal-done` |
